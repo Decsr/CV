@@ -82,37 +82,43 @@ window.SITE_DATA = {
   },
   projects: [
     {
+      name: "decsr-tui — Terminal Review for Coding Agents",
+      short: "A terminal workspace to follow coding agents live, review their changes and commit them.",
+      role: "Author · Open-source solo project",
+      stack: ["Go", "Bubble Tea", "Lip Gloss", "SQLite", "Git"],
+      features: ["Follows claude, codex, opencode and agy sessions and their subagents live, read-only", "Links each changed file and commit to the agent step that made it", "Stage files, hunks or single lines and commit, in one terminal screen"],
+      image: "assets/projects/decsr-tui.gif",
+      github: "https://github.com/Decsr/decsr-tui",
+      demo: ""
+    },
+    {
       name: "Decsr-Code — Multi-Agent Coding Pipeline",
-      short: "An open-source Go tool that drives specialist AI agents through a structured, resumable pipeline from task spec to reviewed code.",
+      short: "A Go terminal app that runs a team of coding agents on your repo, with approval before any code.",
       role: "Author · Open-source solo project",
       stack: ["Go", "Bubble Tea", "SQLite FTS5", "GitHub Actions", "GoReleaser"],
-      features: [
-        "Agents for PM, Coder, QA, UX Review, and Security working through a pipeline: context pack, task spec negotiation, decomposition, TDD implementation, global build/test/fix, and quality review",
-        "Human approval gates before code is written, and resumable runs with sub-tasks tracked as beads",
-        "Terminal UI built with Bubble Tea, plus a headless plain-text mode",
-        "Runs on CLI runners (OpenCode, Claude CLI, Codex CLI, GitHub Copilot CLI) or local model servers (Ollama, LM Studio, MLX)"
-      ],
-      challenge: "Keeping a multi-agent pipeline structured and resumable, with human approval before code is written, while the output of the underlying models is unpredictable.",
-      contribution: "Author of the whole project: the pipeline orchestration, the Bubble Tea terminal UI and headless mode, the CLI and local-model runners, and project memory in Markdown indexed with SQLite FTS5/BM25 (optional embeddings). Set up GitHub Actions CI (build, vet, gofmt, race tests on Linux and macOS) and GoReleaser releases for Linux, macOS, and Windows on amd64 and arm64. MIT licensed.",
-      image: "assets/projects/decsr-code-ui.png",
+      features: ["PM, Coder, QA, UX and Security agents go from spec to plan, test-first build and review", "Sub-tasks run in parallel, each in its own git worktree, then merge or open a pull request", "Any runner per role: Claude, Codex, OpenCode, Copilot CLI, or local models (Ollama, LM Studio, MLX)"],
+      image: "assets/projects/decsr-code.gif",
       github: "https://github.com/Decsr/Decsr-Code",
       demo: ""
     },
     {
       name: "Novelle — AI-Powered Multilingual Novel Platform",
-      short: "A scalable microservice platform for publishing, translating, and monetizing digital novels.",
-      role: "Backend Developer",
+      short: "A microservice platform for publishing, translating and selling digital novels.",
+      role: "Backend Developer · Final capstone, FPT University",
       stack: [".NET 10", "ASP.NET Core", "PostgreSQL", "Redis", "RabbitMQ", "gRPC", "Docker"],
-      features: [
-        "Publishing, AI and human translation, glossary, and file storage services",
-        "Translation marketplace with bidding, proposals, escrow, revisions, and approvals",
-        "Chapter purchases, wallets, double-entry ledgers, revenue sharing, and payouts",
-        "Identity, notifications, community interaction, and audit logging"
-      ],
-      challenge: "Coordinating distributed workflows across publishing, translation, marketplace, payment, notification, and audit services while keeping transactions reliable.",
-      contribution: "Built layered API, BLL, and DAL services; implemented gRPC communication with shared Protocol Buffer contracts; used RabbitMQ for domain events and background workers; integrated PostgreSQL, Entity Framework Core, Redis, SeaweedFS/S3, and Docker Compose. Applied JWT authentication, gateway authorization, idempotency checks, health checks, Swagger/OpenAPI, and wrote xUnit, Moq, and FluentAssertions tests.",
-      image: "assets/projects/AI Translate.gif",
+      features: ["AI and human translation of whole novels, chapter by chapter, with a glossary", "Translation marketplace with bidding, proposals, escrow, revisions and approvals", "Chapter purchases, wallets, double-entry ledgers, revenue sharing and payouts"],
+      image: "assets/projects/novelle.gif",
       github: "https://github.com/Decsr",
+      demo: ""
+    },
+    {
+      name: "Koi Vet — Koi Fish Veterinary Service Center",
+      short: "A booking platform for a koi vet center: online, at-home and in-center care with vet scheduling.",
+      role: "Team project · Semester 5, FPT University (SWP391)",
+      stack: ["React", "ASP.NET Core", "Entity Framework Core", "SQL Server", "JWT", "VNPay", "Docker"],
+      features: ["Book online, at-home or in-center services, choosing a vet or a time slot", "Role-based access for guests, customers, staff, veterinarians and managers", "Vet schedules, service pricing, feedback and ratings in one system"],
+      image: "assets/projects/koivet.gif",
+      github: "https://github.com/Decsr/FPT",
       demo: ""
     }
   ],
