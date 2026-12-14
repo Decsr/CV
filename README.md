@@ -1,50 +1,40 @@
-# CV and Photography Portfolio
+# CV site
 
-This is a zero-build static website. Open `index.html` for the CV and `photography.html` for the separate photography page.
+A static personal CV and portfolio site for Truong Nguyen Hoang Long, published with GitHub Pages at https://decsr.github.io/CV/. There is no build step and no framework.
 
-## Add your content
+## Files
 
-The portfolio content is in `site.data.js`. It holds the public content shown on the site, so it is committed and must not contain private data such as phone numbers. The `site.js` fallback contains demo content only.
-
-For local-only private testing, keep `site.data.js`, `site.private.js`, and `supabase-config.js` in the project folder. All three are ignored by Git and must never be committed.
-
-The committed `site.js` contains only fallback demo content. Your local data and credentials stay outside the repository.
-
-## Add images and the CV PDF
-
-1. Put your profile photo in `assets/profile/`.
-2. Put project screenshots in `assets/projects/`.
-3. Put photography images in `assets/photography/`.
-4. Put your downloadable PDF beside `index.html` and name it `cv.pdf`, or change the `cv` value in `site.data.js`.
-5. Update each matching path in `site.data.js`, for example `assets/profile/me.jpg`.
-
-Use lowercase filenames without spaces when possible. JPG, PNG, and WebP all work.
+- `index.html` is the CV page and `photography.html` is the photography page.
+- `site.data.js` holds all public content. Edit it to update the site.
+- `site.js` renders the pages from that data.
+- `styles.css` holds all styles.
+- `cv.pdf` is the downloadable CV. It is generated outside this repo and committed as is.
+- `favicon.svg` and `assets/og-image.png` are the tab icon and the link preview image.
 
 ## Preview locally
 
-From this folder, run a static server such as:
-
-```powershell
-py -m http.server 8000
+```sh
+python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Then open http://localhost:8000.
 
-## Publish with GitHub Pages
+## Publish
 
-1. Create a new GitHub repository.
-2. Upload `index.html`, `photography.html`, `styles.css`, `site.js`, `README.md`, and public assets.
-3. Do not upload `site.data.js`, `site.private.js`, `supabase-config.js`, `cv.pdf`, or anything inside private folders.
-4. In GitHub, open **Settings > Pages**.
-5. Set the source to **Deploy from a branch**, choose `main`, and choose `/ (root)`.
-6. Save and wait for GitHub to provide the public URL.
+Push to `main`. GitHub Pages serves the `main` branch from `/ (root)` (Settings > Pages).
 
-Keep the file and folder names unchanged after publishing, because the website uses relative paths.
+## Add a project
 
-## Important GitHub Pages privacy rule
+Add one object to `projects` in `site.data.js` and a card renders. Put the preview image in `assets/projects/`. Leave `github` or `demo` empty and that button is not shown. Set `featured: true` to make a card span the full row.
 
-GitHub Pages is a public website. The local Supabase configuration is ignored in this project. GitHub Pages will therefore use the demo fallback unless you configure a public frontend deployment with the Supabase publishable key. Never place a service-role key, passwords, private addresses, or sensitive documents in frontend files; visitors can download them from the browser.
+## Add photos
 
-## Supabase content JSON
+Put the images in `assets/photography/` and add entries to `photography.photos` in `site.data.js` (`src`, `title`, `desc`, `category`). While `photos` is empty the Photography menu link and the callout on the CV page are hidden. They appear automatically once there is at least one photo.
 
-Use `portfolio-content.json` when inserting the `site` row in Supabase. Copy the complete file contents into the `content` JSON field. Do not include `window.SITE_DATA =` or a trailing semicolon; those belong to JavaScript, not JSON.
+## Optional Supabase content
+
+The site can read its content from Supabase instead of `site.data.js`. Use only the publishable key. To try it locally, add `<script src="supabase-config.js"></script>` before `site.js` in the HTML. `supabase-config.js` is ignored by Git. Without it the site uses `site.data.js`.
+
+## Privacy
+
+GitHub Pages is public. Everything committed here, including `site.data.js` and `cv.pdf`, can be read by anyone. Do not commit phone numbers, private documents, passwords or service keys.
