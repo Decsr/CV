@@ -14,7 +14,7 @@ window.SITE_DATA = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/decsr/" }
   ],
   about: [
-    "I am a Software Engineer working at the boundary between software, hardware, and web systems. At Greystone Data Systems Vietnam I design MQTT communication for industrial machines, write the specifications that connect software, firmware, and web teams, and help bring machines through integration and commissioning. Before that, I built backend features and RESTful APIs for enterprise clients in Japan at FPT Software.",
+    "I am a Software Engineer working at the boundary between software, hardware, and web systems. At Greystone Data Systems Vietnam I design MQTT communication for industrial machines, write the specifications that connect software, firmware, and web teams, work with clients in the US and China and with machine vendors to adapt machines to each project's requirements, and help bring machines through integration and commissioning. Before that, I built backend features and RESTful APIs for enterprise clients in Japan at FPT Software.",
     "I am adaptable and eager to learn, and I enjoy challenges that push me to explore new technologies and deepen my technical skills. I speak English at a good conversational level for day-to-day work and Vietnamese natively."
   ],
   experience: [
@@ -25,6 +25,7 @@ window.SITE_DATA = {
       duties: [
         "Design and implement MQTT (Mosquitto) communication across 8 topics between machine software, firmware, and the web system, connecting 4 industrial machines and enabling real-time status dashboards, centralized log storage, and remote control.",
         "Write software specifications and technical documentation defining how software, hardware, and web components interact, serving as the reference for cross-functional teams.",
+        "Work with clients in the US and China and with external machine vendors to source machines and modify them to meet each project's requirements.",
         "Develop Qt-based user interfaces for industrial machine control software.",
         "Work with hardware and assembly teams during machine integration and commissioning to verify end-to-end behavior across software, firmware, and web services.",
         "Manage builds and source control with CMake, Git, and GitLab in a Linux environment."
