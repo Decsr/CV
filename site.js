@@ -527,24 +527,26 @@ async function loadSupabaseSite() {
 }
 
 function setupSheetPeel() {
-  const peel = $("[data-sheet-peel]");
+  const peels = $$("[data-sheet-peel]");
   const wipe = $("[data-sheet-wipe]");
-  const flipTo = (url) => {
+  const flipTo = (url, origin = "100% 100%") => {
     if (!wipe || reducedMotion()) { window.location.href = url; return; }
+    wipe.style.setProperty("--wipe-origin", origin);
     wipe.classList.add("is-active");
     setTimeout(() => { window.location.href = url; }, 310);
   };
-  if (peel) {
+  peels.forEach((peel) => {
     peel.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      flipTo(peel.href);
+      flipTo(peel.href, peel.dataset.peelOrigin || "100% 100%");
     });
-  }
+  });
   document.addEventListener("keydown", (e) => {
     if (e.altKey && e.shiftKey && e.code === "KeyF") {
       e.preventDefault();
-      flipTo(peel ? peel.href : "photography.html");
+      const first = peels[0];
+      flipTo(first ? first.href : "photography.html", first?.dataset.peelOrigin || "100% 0%");
     }
   });
 }
