@@ -750,6 +750,31 @@
     if (inside) toggle.focus();
   });
 
+  /* Two Sides of One Sheet: page-peel corner & Alt+Shift+F */
+  const setupSheetPeel = () => {
+    const peel = document.querySelector('[data-sheet-peel]');
+    const wipe = document.querySelector('[data-sheet-wipe]');
+    const flipTo = (url) => {
+      if (!wipe || reduced.matches) { location.href = url; return; }
+      wipe.classList.add('is-active');
+      setTimeout(() => { location.href = url; }, 310);
+    };
+    if (peel) {
+      peel.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        flipTo(peel.href);
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.shiftKey && e.code === 'KeyF') {
+        e.preventDefault();
+        flipTo(peel ? peel.href : 'index.html');
+      }
+    });
+  };
+  setupSheetPeel();
+
   /* Pick the view: ?shoot=<slug> or ?shoot=more shows a story, anything else the landing page. */
   const wanted = new URLSearchParams(location.search).get('shoot');
   const shoot = stories.find((s) => s.slug === wanted);

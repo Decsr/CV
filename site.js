@@ -16,8 +16,6 @@ const isExternal = (value) => /^https?:/i.test(safeUrl(value));
 const tags = (items = []) => items.map((item) => `<span class="tag">${escapeHtml(item)}</span>`).join("");
 const placeholder = (label, hue = 165) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="hsl(${hue},24%,72%)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="42" fill="hsl(${hue},35%,22%)">${escapeHtml(label)}</text></svg>`)}`;
 const imageSource = (src, label, hue) => src || placeholder(label, hue);
-const photoData = () => window.PHOTO_DATA;
-const hasPhotos = () => Array.isArray(photoData()?.shoots) && photoData().shoots.length > 0;
 
 function setImageFallback(image, label, hue) {
   image.addEventListener("error", () => { image.src = placeholder(label, hue); }, { once: true });
@@ -54,7 +52,6 @@ function renderNavigation() {
     { href: "#about", label: "About" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
-    ...(hasPhotos() ? [{ href: "photography.html", label: "Photography" }] : []),
     { href: "#contact", label: "Contact" }
   ];
   nav.innerHTML = items.map((item) => `<a href="${attr(item.href)}">${escapeHtml(item.label)}</a>`).join("");
@@ -340,36 +337,6 @@ function renderProjects() {
   });
 }
 
-function renderPhotoTeaser() {
-  const teaser = $("[data-photo-teaser]");
-  if (!hasPhotos()) { teaser.remove(); return; }
-  const srcset = (photo) => {
-    const long = Math.max(photo.w, photo.h);
-    return [800, 2048].map((size) => `${photo.file}-${size}.webp ${Math.round(photo.w * size / long)}w`).join(", ");
-  };
-  $("[data-teaser-photos]").innerHTML = photoData().highlights
-    .filter((photo, index, all) => all.findIndex((other) => other.slug === photo.slug) === index)
-    .slice(0, 3)
-    .map((photo) => `<li style="--ar: ${photo.w / photo.h}"><a href="photography.html?shoot=${encodeURIComponent(photo.slug)}" aria-label="${escapeHtml(photo.alt)}"><img src="${attr(photo.file)}-800.webp" srcset="${attr(srcset(photo))}" sizes="(min-width: 901px) 200px, 40vw" width="${photo.w}" height="${photo.h}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async"></a></li>`)
-    .join("");
-
-  const chipsHost = $("[data-teaser-chips]");
-  if (chipsHost) {
-    const featuredEvents = [
-      { slug: "atvncg", label: "ATVNCG", color: "#e6391f" },
-      { slug: "bhbh", label: "Bách Hoa Bộ Hành", color: "#d9402a" },
-      { slug: "flob-tour", label: "The Flob Tour", color: "#e9b949" },
-      { slug: "cam-by-8", label: "CAM by 8", color: "#e88c48" },
-      { slug: "5am-concert", label: "5AM Concert", color: "#f58442" }
-    ];
-    chipsHost.innerHTML = featuredEvents.map((ev) =>
-      `<a class="teaser-chip" href="photography.html?shoot=${encodeURIComponent(ev.slug)}" style="--chip:${ev.color}"><i aria-hidden="true"></i>${escapeHtml(ev.label)}</a>`
-    ).join("");
-  }
-
-  teaser.hidden = false;
-}
-
 function renderCv() {
   if (document.body.dataset.page !== "cv") return;
   document.title = `${SITE.name} — ${SITE.title.split(" · ")[0]}`;
@@ -389,7 +356,6 @@ function renderCv() {
   renderProjects();
   $("[data-process]").innerHTML = SITE.process.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
   $("[data-process-note]").textContent = SITE.processNote;
-  renderPhotoTeaser();
   $("[data-contact-line]").textContent = SITE.contactLine;
   const emailLink = $("[data-email-link]");
   emailLink.href = `mailto:${SITE.email}`;
@@ -560,12 +526,36 @@ async function loadSupabaseSite() {
   }
 }
 
+function setupSheetPeel() {
+  const peel = $("[data-sheet-peel]");
+  const wipe = $("[data-sheet-wipe]");
+  const flipTo = (url) => {
+    if (!wipe || reducedMotion()) { window.location.href = url; return; }
+    wipe.classList.add("is-active");
+    setTimeout(() => { window.location.href = url; }, 310);
+  };
+  if (peel) {
+    peel.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      flipTo(peel.href);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey && e.shiftKey && e.code === "KeyF") {
+      e.preventDefault();
+      flipTo(peel ? peel.href : "photography.html");
+    }
+  });
+}
+
 async function initializeSite() {
   SITE = await loadSupabaseSite();
   renderNavigation();
   renderShared();
   renderCv();
   setupMotion();
+  setupSheetPeel();
 }
 
 initializeSite();

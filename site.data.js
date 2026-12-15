@@ -11,8 +11,6 @@
 //               Add one object to projects and a card renders. Empty github/demo hides that button.
 //               experience[].cvBullets: the bullets the PDF CV prints for that role.
 //   cv          { skills: [[label, items]], languages: [[name, level]] }  PDF CV only
-//   Photography has its own file: photography.data.js (see README.md). The CV page shows the
-//   Photography menu link and the Dg.Twng band only when that file lists shoots.
 window.SITE_DATA = {
   name: "Truong Nguyen Hoang Long",
   title: "Software Engineer",

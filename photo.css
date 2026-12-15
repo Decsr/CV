@@ -446,8 +446,49 @@ ul { list-style: none; }
 .about .prose { margin-top: var(--s-4); display: grid; gap: var(--s-2); max-width: 62ch; }
 .contact-actions { margin-top: var(--s-4); }
 .contact-links { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
-.site-footer { margin-top: var(--s-7); border-top: 1px solid var(--line); }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-3); padding-block: var(--s-3); color: var(--grey); }
+.site-footer { position: relative; overflow: hidden; margin-top: var(--s-7); border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-3); padding-block: var(--s-3); padding-right: max(clamp(16px, 4vw, 56px), 84px); color: var(--grey); }
+
+/* Two Sides of One Sheet: Page-Peel Corner */
+.sheet-peel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  display: block;
+  text-decoration: none;
+  transition: width .28s var(--ease-out), height .28s var(--ease-out);
+}
+.sheet-peel:hover, .sheet-peel:focus-visible { width: 72px; height: 72px; outline: none; }
+.sheet-peel .peel-under, .sheet-peel .peel-flap { position: absolute; inset: 0; pointer-events: none; }
+.sheet-peel--to-paper .peel-under {
+  background: #f7f6f1;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 7px;
+}
+.sheet-peel--to-paper .peel-under svg { transition: transform .35s var(--ease-out); }
+.sheet-peel--to-paper:hover .peel-under svg, .sheet-peel--to-paper:focus-visible .peel-under svg { transform: scale(1.18); }
+.sheet-peel--to-paper .peel-flap {
+  background: linear-gradient(135deg, #000 0%, #181817 32%, #333330 50%);
+  clip-path: polygon(100% 0, 0 100%, 0 0);
+  filter: drop-shadow(-3px 3px 6px rgba(0, 0, 0, 0.75));
+}
+.sheet-peel:focus-visible .peel-flap { outline: 2px solid var(--lime); }
+.sheet-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  clip-path: circle(0% at 100% 100%);
+  transition: clip-path .32s cubic-bezier(.7, 0, .3, 1);
+}
+.sheet-wipe--paper { background: #f7f6f1; }
+.sheet-wipe.is-active { clip-path: circle(150% at 100% 100%); }
 
 /* Upgraded Lightbox */
 .lightbox[open] {
