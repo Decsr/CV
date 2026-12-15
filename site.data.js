@@ -7,13 +7,15 @@
 //   experience  [{ period, role, company, problem, built, outcome, more?, tech }]
 //   education   [{ school, degree, period, detail }]
 //   stack       [{ group, edge?, items }]                       edge: true highlights a layer
-//   projects    [{ name, short, role, stack, features, image, github, demo, featured? }]
+//   projects    [{ name, short, role, stack, features, contribution?, image, github, demo, featured? }]
 //               Add one object to projects and a card renders. Empty github/demo hides that button.
+//               experience[].cvBullets: the bullets the PDF CV prints for that role.
+//   cv          { skills: [[label, items]], languages: [[name, level]] }  PDF CV only
 //   photography { intro, categories, photos: [{ src, title, desc, category }] }
 //               The menu link and the callout appear only when photos is not empty.
 window.SITE_DATA = {
   name: "Truong Nguyen Hoang Long",
-  title: "Software Engineer · Web System Engineer",
+  title: "Software Engineer",
   location: "Ho Chi Minh City, Vietnam / Open to new opportunities",
   thesis: "I make machines, firmware and web systems talk to each other.",
   intro: "Software engineer working where industrial machines meet the web: MQTT messaging, the specifications teams build from, backend APIs, and open-source tools that make coding agents reviewable.",
@@ -57,9 +59,16 @@ window.SITE_DATA = {
       outcome: "4 industrial machines live on real-time dashboards, with central logs and remote control.",
       more: [
         "Work with clients in the US and China and with machine vendors to adapt machines to each project.",
-        "Bring machines through integration and commissioning with hardware and assembly teams."
+        "Verify end-to-end behavior across software, firmware and web services during integration and commissioning, alongside hardware and assembly teams."
       ],
-      tech: ["MQTT", "Mosquitto", "Qt", "C/C++", "CMake", "Linux", "GitLab"]
+      tech: ["MQTT", "Mosquitto", "Qt", "C/C++", "CMake", "Linux", "GitLab"],
+      cvBullets: [
+        "Design and implement MQTT (Mosquitto) messaging across 8 topics between machine software, firmware and the web system, connecting 4 industrial machines to real-time status dashboards, centralized logs and remote control.",
+        "Write the software specifications that define how software, firmware and web components interact, the shared reference that cross-functional teams build from.",
+        "Build Qt control interfaces in C/C++ for industrial machine software.",
+        "Work with clients in the US and China and with external machine vendors to adapt each machine to its project's requirements.",
+        "Verify end-to-end behavior across software, firmware and web services during machine integration and commissioning, alongside hardware and assembly teams."
+      ]
     },
     {
       period: "APR 2024 — APR 2025",
@@ -67,9 +76,15 @@ window.SITE_DATA = {
       company: "FPT Software · offshore team for Japanese clients",
       problem: "Enterprise systems for Japanese clients needed new backend features, and legacy Visual Basic modules had to move to C#.",
       built: "Backend features and RESTful APIs in C#/.NET, module designs and specifications, and the C# migration of the Visual Basic modules.",
-      outcome: "Delivered systems kept running: issues from customer feedback traced and fixed with QA, and reports prepared on request.",
+      outcome: "Features and migrated modules delivered to Japanese clients; customer-reported issues traced to the root cause and fixed with QA.",
       more: ["Deployment and environment configuration for delivered projects."],
-      tech: ["C#", ".NET", "RESTful APIs", "Git"]
+      tech: ["C#", ".NET", "RESTful APIs", "Git"],
+      cvBullets: [
+        "Built backend features and RESTful APIs in C#/.NET for enterprise systems serving Japanese clients.",
+        "Migrated legacy Visual Basic modules to C#/.NET.",
+        "Designed project modules and wrote their specifications and documentation, turning client requirements into technical solutions.",
+        "Traced and fixed production issues from customer feedback with QA, and handled deployment and environment configuration for delivered systems."
+      ]
     }
   ],
   education: [
@@ -89,9 +104,9 @@ window.SITE_DATA = {
   stack: [
     { group: "Growing edge", edge: true, items: ["Go", "Bubble Tea", "Coding agents (Claude, Codex)"] },
     { group: "Systems", items: ["MQTT · Mosquitto", "Qt", "Linux", "CMake", "Docker"] },
-    { group: "Backend and data", items: ["ASP.NET Core", "Entity Framework Core", "Spring Boot", "RESTful APIs", "Microservices", "SQL Server", "PostgreSQL"] },
+    { group: "Backend and data", items: ["ASP.NET Core", "Entity Framework Core", "Spring Boot", "RESTful APIs", "gRPC", "RabbitMQ", "Microservices", "SQL Server", "PostgreSQL", "Redis", "SQLite"] },
     { group: "Bedrock", items: ["C#", "C/C++", "Java", "Python"] },
-    { group: "Tools", items: ["Qt Creator", "Visual Studio", "VS Code", "Git", "GitLab", "Postman", "JasperReports"] }
+    { group: "Tools", items: ["Qt Creator", "Visual Studio", "VS Code", "Git", "GitLab", "GitHub Actions", "GoReleaser", "Postman", "JasperReports"] }
   ],
   projects: [
     {
@@ -99,7 +114,7 @@ window.SITE_DATA = {
       short: "A terminal workspace to follow coding agents live, review their changes and commit them.",
       role: "Author · Open-source solo project",
       stack: ["Go", "Bubble Tea", "Lip Gloss", "SQLite", "Git"],
-      features: ["Follows claude, codex, opencode and agy sessions and their subagents live, read-only", "Links each changed file and commit to the agent step that made it", "Stage files, hunks or single lines and commit, in one terminal screen"],
+      features: ["Follows claude, codex, opencode and agy sessions and their subagents live, read-only", "Links each changed file and commit to the agent step that made it", "Stage files, hunks or single lines and commit, in one terminal screen", "Fully tested Go codebase with CI and releases for Linux, macOS and Windows"],
       image: "assets/projects/decsr-tui.gif",
       featured: true,
       github: "https://github.com/Decsr/decsr-tui",
@@ -110,7 +125,7 @@ window.SITE_DATA = {
       short: "A Go terminal app that runs a team of coding agents on your repo, with approval before any code.",
       role: "Author · Open-source solo project",
       stack: ["Go", "Bubble Tea", "SQLite FTS5", "GitHub Actions", "GoReleaser"],
-      features: ["PM, Coder, QA, UX and Security agents go from spec to plan, test-first build and review", "Sub-tasks run in parallel, each in its own git worktree, then merge or open a pull request", "Any runner per role: Claude, Codex, OpenCode, Copilot CLI, or local models (Ollama, LM Studio, MLX)"],
+      features: ["PM, Coder, QA, UX and Security agents go from spec to plan, test-first build and review", "Sub-tasks run in parallel, each in its own git worktree, then merge or open a pull request", "Any runner per role: Claude, Codex, OpenCode, Copilot CLI, or local models (Ollama, LM Studio, MLX)", "Fully tested Go codebase, released with GoReleaser and GitHub Actions"],
       image: "assets/projects/decsr-code.gif",
       github: "https://github.com/Decsr/Decsr-Code",
       demo: ""
@@ -121,18 +136,9 @@ window.SITE_DATA = {
       role: "Backend Developer · Final capstone, FPT University",
       stack: [".NET 10", "ASP.NET Core", "PostgreSQL", "Redis", "RabbitMQ", "gRPC", "Docker"],
       features: ["AI and human translation of whole novels, chapter by chapter, with a glossary", "Translation marketplace with bidding, proposals, escrow, revisions and approvals", "Chapter purchases, wallets, double-entry ledgers, revenue sharing and payouts"],
+      contribution: "Built layered API/BLL/DAL services with gRPC contracts, RabbitMQ domain events, background workers, JWT auth, idempotency checks and xUnit tests.",
       image: "assets/projects/novelle.gif",
       github: "",
-      demo: ""
-    },
-    {
-      name: "Koi Vet — Koi Fish Veterinary Service Center",
-      short: "A booking platform for a koi vet center: online, at-home and in-center care with vet scheduling.",
-      role: "Team project · Semester 5, FPT University (SWP391)",
-      stack: ["React", "ASP.NET Core", "Entity Framework Core", "SQL Server", "JWT", "VNPay", "Docker"],
-      features: ["Book online, at-home or in-center services, choosing a vet or a time slot", "Role-based access for guests, customers, staff, veterinarians and managers", "Vet schedules, service pricing, feedback and ratings in one system"],
-      image: "assets/projects/koivet.gif",
-      github: "https://github.com/Decsr/FPT",
       demo: ""
     }
   ],
@@ -142,6 +148,20 @@ window.SITE_DATA = {
     intro: "A separate visual journal of people, places, and details. Photography will be added here when the image collection is ready.",
     categories: ["Street", "Portrait", "Events"],
     photos: []
+  },
+  cv: {
+    skills: [
+      ["Languages", "Go, C#, C/C++, Java, Python, SQL"],
+      ["Systems", "MQTT (Mosquitto), Qt, Linux, CMake, software–firmware–web integration"],
+      ["Backend", "ASP.NET Core, Entity Framework Core, Spring Boot, RESTful APIs, gRPC, RabbitMQ"],
+      ["Data", "PostgreSQL, SQL Server, Redis, SQLite"],
+      ["DevOps and tools", "Git, GitLab, GitHub Actions, GoReleaser, Docker, Postman, JasperReports"],
+      ["Coding agents", "Claude Code, Codex, OpenCode (built tooling around them)"]
+    ],
+    languages: [
+      ["English", "Good conversational proficiency (working communication)"],
+      ["Vietnamese", "Native"]
+    ]
   },
   contactLine: "I am open to new opportunities in software engineering and system integration, and to conversations about software projects."
 };
