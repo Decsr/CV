@@ -20,6 +20,17 @@
     wrap.innerHTML = `<svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${pathMarkup}</svg>`;
     return wrap;
   };
+  const logoEl = (theme, label = '') => {
+    if (!theme.logo) return svgEl(theme.emblem);
+    const cls = ['ev-emblem', 'ev-emblem--logo'];
+    if (theme.logoFit === 'wide') cls.push('ev-emblem--wide');
+    if (theme.logoTone === 'light') cls.push('ev-emblem--light');
+    return el('span', { class: cls.join(' '), 'aria-hidden': 'true' }, el('img', {
+      src: theme.logo,
+      alt: label ? `${label} logo` : '',
+      decoding: 'async',
+    }));
+  };
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   const pad2 = (n) => String(n).padStart(2, '0');
   const href = (slug) => `photography.html?shoot=${encodeURIComponent(slug)}`;
@@ -49,12 +60,16 @@
     'atvncg': {
       bg: '#120606', accent: '#e6391f', accent2: '#f5c16c', ink: '#fbf7f2',
       font: 'ev-sans', kicker: 'CALL ME BY FIRE · CONCERT',
-      banner: 'assets/photography/labels/atvncg.webp', emblem: EMBLEMS.shield, pattern: 'banner'
+      banner: 'assets/photography/labels/atvncg.webp',
+      logo: 'assets/photography/logos/atvncg.webp', logoFit: 'wide', logoTone: 'dark',
+      emblem: EMBLEMS.shield, pattern: 'banner'
     },
     'cam-by-8': {
       bg: '#0c1324', accent: '#e88c48', accent2: '#d8b979', ink: '#f8f3eb',
       font: 'ev-serif', kicker: '8 THE THEATRE · SYMPHONY',
-      banner: 'assets/photography/labels/cam-by-8.webp', emblem: EMBLEMS.theatre, pattern: 'banner'
+      banner: 'assets/photography/labels/cam-by-8.webp',
+      logo: 'assets/photography/logos/cam-by-8.webp', logoFit: 'wide', logoTone: 'light',
+      emblem: EMBLEMS.theatre, pattern: 'banner'
     },
     'mtvl': {
       bg: '#121c2e', accent: '#e8b85c', accent2: '#a6c0d8', ink: '#f4f6fa',
@@ -64,7 +79,9 @@
     'flob-tour': {
       bg: '#140505', accent: '#d62828', accent2: '#e9b949', ink: '#f8f2ea',
       font: 'ev-sans', kicker: 'TRỜI ĐÁNH · ROCK TOUR',
-      banner: 'assets/photography/labels/flob-tour.webp', emblem: EMBLEMS.bolt, pattern: 'banner'
+      banner: 'assets/photography/labels/flob-tour.webp',
+      logo: 'assets/photography/logos/flob-tour.webp', logoFit: 'wide', logoTone: 'light',
+      emblem: EMBLEMS.bolt, pattern: 'banner'
     },
     'bhbh': {
       bg: '#240808', accent: '#d9402a', accent2: '#f0c467', ink: '#fbf4e9',
@@ -74,12 +91,16 @@
     'lion-dance': {
       bg: '#170705', accent: '#e02418', accent2: '#f5c542', ink: '#faf4eb',
       font: 'ev-sans', kicker: 'LÂN SƯ RỒNG · ARENA',
-      banner: 'assets/photography/labels/lion-dance.webp', emblem: EMBLEMS.drum, pattern: 'banner'
+      banner: 'assets/photography/labels/lion-dance.webp',
+      logo: 'assets/photography/logos/lion-dance.webp', logoFit: 'wide', logoTone: 'dark',
+      emblem: EMBLEMS.drum, pattern: 'banner'
     },
     'fptu-spring': {
       bg: '#1f0b04', accent: '#f26f21', accent2: '#ffd24c', ink: '#fff6ec',
       font: 'ev-sans', kicker: 'FPTU TẾT · SPRING CAMPUS',
-      banner: null, emblem: EMBLEMS.blossom, pattern: 'pat-fptu'
+      banner: null,
+      logo: 'assets/photography/logos/fptu-spring.svg', logoFit: 'wide', logoTone: 'light',
+      emblem: EMBLEMS.blossom, pattern: 'pat-fptu'
     },
     'early-summer': {
       bg: '#101d15', accent: '#9bd198', accent2: '#d4b5f5', ink: '#f3f7f2',
@@ -94,12 +115,16 @@
     'lhthsv': {
       bg: '#0f1029', accent: '#ff3b5c', accent2: '#3b82f6', ink: '#f6f7fb',
       font: 'ev-sans', kicker: 'LIÊN HOAN TIẾNG HÁT SV',
-      banner: null, emblem: EMBLEMS.beams, pattern: 'pat-lhthsv'
+      banner: null,
+      logo: 'assets/photography/logos/lhthsv.webp', logoFit: 'wide', logoTone: 'light',
+      emblem: EMBLEMS.beams, pattern: 'pat-lhthsv'
     },
     'ot-cay-xe': {
       bg: '#140907', accent: '#ff2e17', accent2: '#ff9f1c', ink: '#faf4ef',
       font: 'ev-sans', kicker: 'SAIGON INDIE · LIVE BAND',
-      banner: 'assets/photography/labels/ot-cay-xe.webp', emblem: EMBLEMS.chili, pattern: 'banner'
+      banner: 'assets/photography/labels/ot-cay-xe.webp',
+      logo: 'assets/photography/logos/ot-cay-xe.webp', logoFit: 'wide', logoTone: 'dark',
+      emblem: EMBLEMS.chili, pattern: 'banner'
     },
     'nha-xuong-rong': {
       bg: '#0d1c14', accent: '#4cd471', accent2: '#ff7eb6', ink: '#f4faf6',
@@ -114,12 +139,16 @@
     'gnv': {
       bg: '#170c10', accent: '#e3a857', accent2: '#f29bc0', ink: '#fbf4f6',
       font: 'ev-sans', kicker: 'GUITAR NHÂN VĂN · USSH',
-      banner: null, emblem: EMBLEMS.pick, pattern: 'pat-gnv'
+      banner: null,
+      logo: 'assets/photography/logos/gnv.webp', logoFit: 'square', logoTone: 'light',
+      emblem: EMBLEMS.pick, pattern: 'pat-gnv'
     },
     '5am-concert': {
       bg: '#0e172a', accent: '#f58442', accent2: '#fcd38d', ink: '#f8f5f0',
       font: 'ev-mono', kicker: 'SPACESPEAKERS · 05:00 ĐÀ LẠT',
-      banner: 'assets/photography/labels/5am-concert.webp', emblem: EMBLEMS.dawn, pattern: 'banner'
+      banner: 'assets/photography/labels/5am-concert.webp',
+      logo: 'assets/photography/logos/5am-concert.webp', logoFit: 'square', logoTone: 'dark',
+      emblem: EMBLEMS.dawn, pattern: 'banner'
     },
     'ai-phuong': {
       bg: '#0b132b', accent: '#f7d860', accent2: '#f6f1e3', ink: '#fbf8f0',
@@ -190,7 +219,7 @@
       plate.style.setProperty('--ev-banner', `url("${t.banner}")`);
       plate.classList.add('has-banner');
     }
-    const top = el('div', { class: 'ev-top' }, svgEl(t.emblem), el('span', { class: 'ev-kicker' }, t.kicker));
+    const top = el('div', { class: 'ev-top' }, logoEl(t, title), el('span', { class: 'ev-kicker' }, t.kicker));
     const titleEl = el(headingTag, {
       class: `ev-title ${t.font}`,
       ...(headingId ? { id: headingId, tabindex: '-1' } : {}),
@@ -460,7 +489,7 @@
 
       const row = el('a', { class: 'idx-row', href: href(linkSlug), style: themeStyle(t) },
         el('span', { class: 'idx-num' }, pad2(idx + 1)),
-        el('span', { class: 'idx-emblem' }, svgEl(t.emblem)),
+        el('span', { class: 'idx-emblem' }, logoEl(t, title)),
         el('span', { class: `idx-title ${t.font}` }, title),
         el('span', { class: 'idx-kicker' }, t.kicker),
         el('span', { class: 'idx-genre' }, [genre, year].filter(Boolean).join(' · ') || 'Archive'),
