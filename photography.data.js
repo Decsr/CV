@@ -133,6 +133,14 @@ window.PHOTO_DATA = {
       "year": "2024",
       "genre": "Stage",
       "group": "story",
+      "layout": "arena",
+      "modeLabel": "Stage Cues",
+      "chapters": [
+        {"cue": "CUE 01", "title": "Fire & Smoke", "sub": "Backlit silhouettes and the wide rainbow bar", "indices": [1, 2, 3]},
+        {"cue": "CUE 02", "title": "Spotlight Soloists", "sub": "Three vertical stage portraits in neon & gold", "indices": [4, 5, 6]},
+        {"cue": "CUE 03", "title": "Pink & Crimson", "sub": "Duet embrace and seven-member red lineup", "indices": [7, 8, 9]},
+        {"cue": "CUE 04", "title": "Encore in Smoke", "sub": "Lantern light and final crimson haze", "indices": [10, 11]}
+      ],
       "role": "Photo artist for Hà Lê",
       "background": "Anh Trai Vượt Ngàn Chông Gai is a Vietnamese music reality show featuring 33 established male artists. Through meticulously produced performances, the program celebrates creativity, artistic collaboration and Vietnamese cultural identity while delivering emotionally engaging live stage experiences to audiences.",
       "photos": [
@@ -156,6 +164,12 @@ window.PHOTO_DATA = {
       "year": "2025",
       "genre": "Stage",
       "group": "story",
+      "layout": "folio",
+      "variant": "theatre",
+      "modeLabel": "Screening",
+      "chapters": [
+        {"num": "ACT II", "title": "The Blue Hall", "sub": "After the spotlight fades, the theatre holds the final chord.", "indices": [1]}
+      ],
       "role": "Photo artist for Minh Tốc & Lam",
       "background": null,
       "photos": [
@@ -169,6 +183,13 @@ window.PHOTO_DATA = {
       "year": "2024 & 2026",
       "genre": "Stage",
       "group": "story",
+      "layout": "keepsake",
+      "modeLabel": "Scrapbook",
+      "chapters": [
+        {"num": "01", "title": "Bouquets & Greetings", "sub": "Flowers carried into the room and quiet conversations up close.", "indices": [1, 2, 3]},
+        {"num": "02", "title": "Signed in Silver", "sub": "Silver ink on cotton, photo cards and candid laughter across the table.", "indices": [4, 5, 6, 7]},
+        {"num": "03", "title": "Warm Red Encore", "sub": "Acoustic guitar in warm red light and one final card.", "indices": [8, 9]}
+      ],
       "role": null,
       "background": "Documented the meaningful interactions between the artist and fans during the MTVL Fan Meeting events in 2024 and 2026.",
       "photos": [
@@ -190,6 +211,13 @@ window.PHOTO_DATA = {
       "year": "2024",
       "genre": "Stage",
       "group": "story",
+      "layout": "zine",
+      "modeLabel": "Gig Zine",
+      "chapters": [
+        {"side": "SIDE A", "title": "Vertical Voltage", "sub": "Yellow flares, crowd hands & blue stage beams", "indices": [1, 2]},
+        {"side": "SIDE B", "title": "Full Band Riot", "sub": "Widescreen silhouettes across the venue floor", "indices": [3, 4]},
+        {"side": "OUTRO", "title": "Last Chord", "sub": "1:1 vinyl-sleeve silhouette in deep blue", "indices": [5]}
+      ],
       "role": "Photographer",
       "background": "Live concert coverage from The Flob Tour 2024: stage light, the band and the crowd.",
       "photos": [
@@ -207,6 +235,14 @@ window.PHOTO_DATA = {
       "year": "2025",
       "genre": "Festival",
       "group": "story",
+      "layout": "heritage",
+      "variant": "scroll",
+      "modeLabel": "Chronicle",
+      "chapters": [
+        {"num": "CHƯƠNG I", "title": "Court Procession", "sub": "Embroidered robes and historical silhouettes through Saigon", "indices": [1, 2, 3, 4]},
+        {"num": "CHƯƠNG II", "title": "Martial & Grace", "sub": "Drawn bow, dragon embroidery and quiet poise", "indices": [5, 6, 7]},
+        {"num": "CHƯƠNG III", "title": "Parade of Flowers", "sub": "Painted petals, court banners and conical hats in motion", "indices": [8, 9, 10, 11]}
+      ],
       "role": "Photographer",
       "background": "Bách Hoa Bộ Hành (Parade of Flowers) is a community-based cultural initiative celebrating the beauty of Vietnamese traditional attire in contemporary life. Featuring costumes inspired by different periods of Vietnamese history, the parade transforms public spaces into a vibrant cultural runway.",
       "photos": [
@@ -230,6 +266,14 @@ window.PHOTO_DATA = {
       "year": "2025",
       "genre": "Festival",
       "group": "story",
+      "layout": "heritage",
+      "variant": "pillars",
+      "modeLabel": "Arena Pillars",
+      "chapters": [
+        {"num": "CHƯƠNG I", "title": "Arena Opening", "sub": "Stage floor stances and crimson troupe banners", "indices": [1, 2]},
+        {"num": "CHƯƠNG II", "title": "White Lion Perch", "sub": "Balance suspended above the dark arena", "indices": [3]},
+        {"num": "CHƯƠNG III", "title": "Mai Hoa Thung — High Poles", "sub": "Vertical ascent on towering iron pillars", "indices": [4, 5]}
+      ],
       "role": null,
       "background": "Captured the vibrant and powerful performances at the International Lion Dance Festival 2025.",
       "photos": [
@@ -247,6 +291,13 @@ window.PHOTO_DATA = {
       "year": null,
       "genre": "Festival",
       "group": "story",
+      "layout": "folio",
+      "variant": "craft",
+      "modeLabel": "Craft Folio",
+      "chapters": [
+        {"num": "XUÂN I", "title": "Painted Conical Hat", "sub": "Yellow star on vermilion lacquer, fresh in a woven tray.", "indices": [1]},
+        {"num": "XUÂN II", "title": "Red Envelopes & Shared Brushwork", "sub": "Hand-illustrated lì xì and campus spring traditions.", "indices": [2, 3]}
+      ],
       "role": null,
       "background": null,
       "photos": [
@@ -262,6 +313,13 @@ window.PHOTO_DATA = {
       "year": null,
       "genre": "Concept",
       "group": "story",
+      "layout": "folio",
+      "variant": "botanical",
+      "modeLabel": "Botanical Folio",
+      "chapters": [
+        {"num": "II", "title": "Deep Canopy", "sub": "A single clearing of sun breaking through dark woods.", "indices": [1]},
+        {"num": "III – IV", "title": "Dappled Light & Quiet Warmth", "sub": "Stillness among green leaves at the edge of summer.", "indices": [2, 3]}
+      ],
       "role": null,
       "background": "This photo series was created in the heart of a forest under the theme \"Early Summer Sunlight.\" It captures the gentle beauty of nature as the season's first rays of sunlight filter through the trees. Blending natural light, lush greenery and a serene atmosphere, the collection evokes a sense of freedom, renewal and the quiet warmth that defines the beginning of summer.",
       "photos": [
@@ -277,6 +335,15 @@ window.PHOTO_DATA = {
       "year": null,
       "genre": "Graduation",
       "group": "story",
+      "layout": "lookbook",
+      "variant": "milestone",
+      "modeLabel": "Milestone Folio",
+      "chapters": [
+        {"num": "HONORS I", "title": "The Blue Sash", "sub": "Portraits with diploma in hand around campus.", "indices": [1, 2]},
+        {"num": "CENTERPIECE", "title": "Portrait of the Day", "sub": "A quiet pause between ceremony calls.", "indices": [3]},
+        {"num": "HONORS II", "title": "Candid Smiles", "sub": "Profile laughs and peeking over the folder.", "indices": [4, 5]},
+        {"num": "FINALE", "title": "Bouquet & Banner", "sub": "Celebration beneath the commencement backdrop.", "indices": [6]}
+      ],
       "role": null,
       "background": null,
       "photos": [
@@ -295,6 +362,14 @@ window.PHOTO_DATA = {
       "year": "2026",
       "genre": "Stage",
       "group": "story",
+      "layout": "arena",
+      "modeLabel": "Stage Cues",
+      "chapters": [
+        {"cue": "CUE 01", "title": "Silk & Fan Backdrop", "sub": "Traditional choreography across the full stage", "indices": [1, 2, 3]},
+        {"cue": "CUE 02", "title": "White Suit Formation", "sub": "Synchronised ensemble under crimson & cobalt beams", "indices": [4, 5, 6, 7]},
+        {"cue": "CUE 03", "title": "Solo & Monochrome", "sub": "Twin spotlights, aerial lift and quiet duets", "indices": [8, 9, 10]},
+        {"cue": "CUE 04", "title": "Full-Cast Finale", "sub": "Curtain call under pink and blue stage wash", "indices": [11]}
+      ],
       "role": "Photographer",
       "background": "Stage coverage of the LHTHSV 2026 student performances, from full-cast dance numbers to solo moments.",
       "photos": [
@@ -318,6 +393,12 @@ window.PHOTO_DATA = {
       "year": "2025",
       "genre": "Stage",
       "group": "story",
+      "layout": "zine",
+      "modeLabel": "Gig Zine",
+      "chapters": [
+        {"side": "SIDE A", "title": "Frontline & Riffs", "sub": "Flags raised and guitars leaning into the red", "indices": [1, 2, 3, 4, 5]},
+        {"side": "SIDE B", "title": "Late-Night Heat", "sub": "Blue, purple and amber club gels until closing set", "indices": [6, 7, 8, 9, 10, 11]}
+      ],
       "role": "Photographer",
       "background": "Live band performances and backstage moments at Ớt cay xè 2025.",
       "photos": [
@@ -341,6 +422,12 @@ window.PHOTO_DATA = {
       "year": "2025",
       "genre": "Stage",
       "group": "story",
+      "layout": "keepsake",
+      "modeLabel": "Scrapbook",
+      "chapters": [
+        {"num": "01", "title": "On Stage Together", "sub": "Yellow beams, stage fog and effortless duets.", "indices": [1, 2, 3]},
+        {"num": "02", "title": "Safezone Banter", "sub": "Purple-lit laughter, playful props and handwritten plates.", "indices": [4, 5, 6, 7]}
+      ],
       "role": "Photographer",
       "background": "Artists on stage and with their fans at the Nhà xương rồng fan meeting 2025.",
       "photos": [
@@ -360,6 +447,14 @@ window.PHOTO_DATA = {
       "year": null,
       "genre": "Street",
       "group": "story",
+      "layout": "lookbook",
+      "variant": "street",
+      "modeLabel": "Lookbook",
+      "chapters": [
+        {"num": "SECTION I", "title": "Passing Traffic", "sub": "Tinted frames, denim and blurred city buses.", "indices": [1, 2]},
+        {"num": "FEATURE", "title": "Steps & Passage", "sub": "Midday shadows along the pedestrian overpass.", "indices": [3]},
+        {"num": "SECTION II", "title": "Station Walk", "sub": "Flared denim, covered walkways and crossing lines.", "indices": [4, 5, 6, 7]}
+      ],
       "role": "Photographer",
       "background": "A street portrait session in the city.",
       "photos": [

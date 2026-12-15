@@ -751,10 +751,10 @@
     }
 
     /* Sticky 3-Mode Toolbar */
-    const isProgram = shoot.layout === 'program';
     const liveFrameEl = el('span', { class: 'story-live-frame', id: 'story-live-frame' }, `FIG. 01 / ${pad2(total)}`);
+    const modeOneLabel = shoot.modeLabel || (shoot.layout === 'program' ? 'Show Program' : 'Editorial');
     const modeMeta = [
-      ['editorial', isProgram ? 'Show Program' : 'Editorial'],
+      ['editorial', modeOneLabel],
       ['filmstrip', '35mm Filmstrip'],
       ['contact', 'Contact Sheet'],
     ];
@@ -772,12 +772,331 @@
       ),
     );
 
-    /* Mode 1: Concert Program / Show Acts OR Editorial Monograph Spreads */
-    const modeEditorial = el('div', { class: 'story-mode-panel', id: 'mode-editorial' });
-    if (!isPortrait && shoot.background) {
+    /* Mode 1: Dispatch by Shoot Exhibition Archetype */
+    const modeEditorial = el('div', { class: `story-mode-panel mode--${shoot.layout || 'editorial'}`, id: 'mode-editorial' });
+    if (!isPortrait && shoot.background && shoot.layout !== 'folio') {
       modeEditorial.append(el('div', { class: 'wrap' }, el('p', { class: 'story-note' }, shoot.background)));
     }
-    if (isProgram) {
+
+    const figFrame = (localIdx, sizes, cls = '', opts = {}) => {
+      const p = ordered[localIdx];
+      const fig = el('figure', { class: `cur-fig ${cls}`.trim(), 'data-fig-num': pad2(localIdx + 1) });
+      const btn = makeFrameButton(localIdx, sizes, 'cur-btn');
+      btn.style.setProperty('--ar', p.w / p.h);
+      if (opts.badge) btn.append(el('span', { class: 'cur-badge' }, opts.badge));
+      fig.append(btn);
+      if (opts.caption !== false) {
+        const prefix = opts.prefix || `FIG. ${pad2(localIdx + 1)}`;
+        fig.append(
+          el('figcaption', { class: opts.capClass || 'cur-cap' },
+            el('span', { class: 'cur-fig-num' }, prefix),
+            el('span', { class: 'cur-fig-alt' }, opts.note || p.alt),
+          ),
+        );
+      }
+      return fig;
+    };
+
+    const chapters = shoot.chapters || [];
+    const renderJumpBar = (cls, label, items, targetPrefix) => el('div', { class: 'wrap' },
+      el('nav', { class: cls, 'aria-label': label },
+        ...items.map((c, k) =>
+          el('a', { class: `${cls}-pill`, href: `#${targetPrefix}-${k + 1}` },
+            el('i', { class: `${cls}-dot`, 'aria-hidden': 'true' }),
+            el('span', { class: `${cls}-code` }, c.cue || c.num || c.side || pad2(k + 1)),
+            el('span', { class: `${cls}-name` }, c.title),
+          ),
+        ),
+      ),
+    );
+
+    const buildArena = () => {
+      modeEditorial.append(renderJumpBar('arena-cues', 'Stage cues', chapters, 'cue'));
+      const host = el('div', { class: 'wrap arena-list' });
+      chapters.forEach((ch, k) => {
+        const sec = el('section', { class: 'arena-cue', id: `cue-${k + 1}` },
+          el('header', { class: 'arena-cue-head' },
+            el('div', { class: 'arena-cue-meta' },
+              el('span', { class: 'arena-cue-tag' }, ch.cue),
+              el('h2', { class: 'arena-cue-title' }, ch.title),
+            ),
+            el('p', { class: 'arena-cue-sub' }, ch.sub),
+          ),
+        );
+        const ids = ch.indices;
+        let i = 0;
+        while (i < ids.length) {
+          const rem = ids.length - i;
+          const isP = (idx) => ordered[idx].h > ordered[idx].w;
+          if (rem >= 3 && isP(ids[i]) && isP(ids[i + 1]) && isP(ids[i + 2])) {
+            sec.append(el('div', { class: 'arena-trio' },
+              figFrame(ids[i], '(min-width: 960px) 30vw, 94vw', 'cur-fig--spotlight'),
+              figFrame(ids[i + 1], '(min-width: 960px) 30vw, 94vw', 'cur-fig--spotlight'),
+              figFrame(ids[i + 2], '(min-width: 960px) 30vw, 94vw', 'cur-fig--spotlight'),
+            ));
+            i += 3;
+          } else if (rem >= 2 && isP(ids[i]) === isP(ids[i + 1])) {
+            sec.append(el('div', { class: 'arena-duo' },
+              figFrame(ids[i], '(min-width: 960px) 46vw, 94vw'),
+              figFrame(ids[i + 1], '(min-width: 960px) 46vw, 94vw'),
+            ));
+            i += 2;
+          } else if (rem >= 2) {
+            const pCls = (idx) => (isP(idx) ? 'cur-fig--p' : 'cur-fig--l');
+            sec.append(el('div', { class: 'arena-split' },
+              figFrame(ids[i], '(min-width: 960px) 52vw, 94vw', pCls(ids[i])),
+              figFrame(ids[i + 1], '(min-width: 960px) 52vw, 94vw', pCls(ids[i + 1])),
+            ));
+            i += 2;
+          } else {
+            const p = ordered[ids[i]];
+            sec.append(figFrame(ids[i], '(min-width: 960px) 92vw, 94vw', p.h > p.w ? 'arena-solo-p' : 'arena-pano', { badge: `${ch.cue} · ${ratioLabel(p.w, p.h)}` }));
+            i += 1;
+          }
+        }
+        host.append(sec);
+      });
+      modeEditorial.append(host);
+    };
+
+    const buildHeritage = () => {
+      const variant = shoot.variant || 'scroll';
+      modeEditorial.append(renderJumpBar('her-nav', 'Exhibition chapters', chapters, 'ch'));
+      const host = el('div', { class: `wrap her-host her--${variant}` });
+      chapters.forEach((ch, k) => {
+        const sec = el('section', { class: 'her-chapter', id: `ch-${k + 1}` },
+          el('header', { class: 'her-head' },
+            el('p', { class: 'her-num' }, el('span', {}, '◆'), ch.num, el('span', {}, '◆')),
+            el('h2', { class: 'her-title' }, ch.title),
+            el('p', { class: 'her-sub' }, ch.sub),
+          ),
+        );
+        const ids = ch.indices;
+        if (variant === 'pillars' && ids.length === 2 && ordered[ids[0]].h > ordered[ids[0]].w && ordered[ids[1]].h > ordered[ids[1]].w) {
+          sec.append(el('div', { class: 'her-pillars' },
+            figFrame(ids[0], '(min-width: 960px) 44vw, 94vw', 'her-frame her-pillar-a', { badge: 'MAI HOA THUNG · POLE 01' }),
+            figFrame(ids[1], '(min-width: 960px) 44vw, 94vw', 'her-frame her-pillar-b', { badge: 'MAI HOA THUNG · POLE 02' }),
+          ));
+        } else if (ids.length === 4 && ordered[ids[2]].h > ordered[ids[2]].w) {
+          sec.append(
+            el('div', { class: 'her-duo' },
+              figFrame(ids[0], '(min-width: 960px) 46vw, 94vw', 'her-frame'),
+              figFrame(ids[1], '(min-width: 960px) 46vw, 94vw', 'her-frame'),
+            ),
+            el('div', { class: 'her-duo her-duo--balanced' },
+              figFrame(ids[2], '(min-width: 960px) 38vw, 94vw', 'her-frame'),
+              figFrame(ids[3], '(min-width: 960px) 48vw, 94vw', 'her-frame'),
+            ),
+          );
+        } else if (ids.length === 4) {
+          sec.append(
+            el('div', { class: 'her-ribbon' },
+              figFrame(ids[0], '(min-width: 960px) 30vw, 94vw', 'her-frame'),
+              figFrame(ids[1], '(min-width: 960px) 30vw, 94vw', 'her-frame'),
+              figFrame(ids[2], '(min-width: 960px) 30vw, 94vw', 'her-frame'),
+            ),
+            figFrame(ids[3], '(min-width: 960px) 78vw, 94vw', 'her-frame her-solo'),
+          );
+        } else if (ids.length === 3) {
+          sec.append(
+            figFrame(ids[0], '(min-width: 960px) 78vw, 94vw', 'her-frame her-solo'),
+            el('div', { class: 'her-duo' },
+              figFrame(ids[1], '(min-width: 960px) 46vw, 94vw', 'her-frame'),
+              figFrame(ids[2], '(min-width: 960px) 46vw, 94vw', 'her-frame'),
+            ),
+          );
+        } else if (ids.length === 2) {
+          sec.append(el('div', { class: 'her-duo' },
+            figFrame(ids[0], '(min-width: 960px) 46vw, 94vw', 'her-frame'),
+            figFrame(ids[1], '(min-width: 960px) 46vw, 94vw', 'her-frame'),
+          ));
+        } else if (ids.length === 1) {
+          sec.append(figFrame(ids[0], '(min-width: 960px) 76vw, 94vw', 'her-frame her-solo', { badge: `${ch.num} · ${ratioLabel(ordered[ids[0]].w, ordered[ids[0]].h)}` }));
+        }
+        host.append(sec);
+      });
+      modeEditorial.append(host);
+    };
+
+    const buildZine = () => {
+      const host = el('div', { class: 'wrap zine-host' });
+      chapters.forEach((ch, k) => {
+        const sec = el('section', { class: 'zine-sec', id: `side-${k + 1}` },
+          el('header', { class: 'zine-tape' },
+            el('span', { class: 'zine-side' }, `${ch.side} // ${ch.title.toUpperCase()}`),
+            el('span', { class: 'zine-sub' }, ch.sub),
+          ),
+        );
+        const ids = ch.indices;
+        const portraits = ids.filter((idx) => ordered[idx].h > ordered[idx].w);
+        const squares = ids.filter((idx) => ordered[idx].w === ordered[idx].h);
+        const wides = ids.filter((idx) => ordered[idx].w > ordered[idx].h);
+
+        wides.forEach((idx, j) => {
+          sec.append(figFrame(idx, '(min-width: 960px) 76vw, 94vw', `zine-card zine-wide ${j % 2 ? 'zine-wide--r' : ''}`, { badge: `FRAME ${pad2(idx + 1)} // ${ratioLabel(ordered[idx].w, ordered[idx].h)}` }));
+        });
+        if (portraits.length === 2 && wides.length === 0) {
+          sec.append(el('div', { class: 'zine-vert-pair' },
+            figFrame(portraits[0], '(min-width: 960px) 42vw, 94vw', 'zine-card', { badge: `FRAME ${pad2(portraits[0] + 1)} // ${ratioLabel(ordered[portraits[0]].w, ordered[portraits[0]].h)}` }),
+            figFrame(portraits[1], '(min-width: 960px) 42vw, 94vw', 'zine-card zine-offset', { badge: `FRAME ${pad2(portraits[1] + 1)} // ${ratioLabel(ordered[portraits[1]].w, ordered[portraits[1]].h)}` }),
+          ));
+        } else if (portraits.length) {
+          const wall = el('div', { class: 'zine-wall' });
+          portraits.forEach((idx, j) => {
+            const isSoloOdd = portraits.length % 2 === 1 && j === portraits.length - 1;
+            const cls = isSoloOdd ? 'zine-card zine-wall-solo' : `zine-card${j % 2 ? ' zine-offset' : ''}`;
+            wall.append(figFrame(idx, '(min-width: 960px) 42vw, 94vw', cls, { badge: `FRAME ${pad2(idx + 1)} // ${ratioLabel(ordered[idx].w, ordered[idx].h)}` }));
+          });
+          sec.append(wall);
+        }
+        squares.forEach((idx) => {
+          sec.append(figFrame(idx, '(min-width: 960px) 580px, 94vw', 'zine-card zine-vinyl', { badge: 'OUTRO // 1:1 SLEEVE' }));
+        });
+        host.append(sec);
+      });
+      modeEditorial.append(host);
+    };
+
+    const buildFolio = () => {
+      const variant = shoot.variant || 'botanical';
+      const host = el('div', { class: `wrap folio-wrap folio--${variant}` });
+      if (variant === 'theatre') {
+        const act1Btn = el('button', { type: 'button', class: 'prog-inspect' }, 'Inspect Act I ⤢');
+        act1Btn.addEventListener('click', () => { all[baseIdx].btn = openLeadBtn; lightbox.open(baseIdx); });
+        host.append(
+          el('div', { class: 'folio-playbill' },
+            el('p', { class: 'folio-playbill-top' }, '8 THE THEATRE · SYMPHONY · SCREENING PLAYBILL · 02 PLATES'),
+            el('div', { class: 'folio-act1' },
+              el('div', {},
+                el('span', { class: 'folio-num' }, 'ACT I · THE SPOTLIGHT'),
+                el('h2', { class: 'folio-title' }, 'Couple Embracing in the Crowd'),
+                el('p', { class: 'folio-copy' }, lead.alt),
+              ),
+              act1Btn,
+            ),
+          ),
+        );
+        const ch = chapters[0];
+        if (ch) {
+          host.append(el('section', { class: 'folio-sec' },
+            el('header', { class: 'folio-sec-head' },
+              el('span', { class: 'folio-num' }, ch.num),
+              el('h2', { class: 'folio-title' }, ch.title),
+              el('p', { class: 'folio-copy' }, ch.sub),
+            ),
+            el('div', { class: 'folio-proscenium' }, figFrame(ch.indices[0], '(min-width: 960px) 84vw, 94vw', 'folio-plate')),
+          ));
+        }
+      } else {
+        if (shoot.background) host.append(el('p', { class: 'folio-foreword' }, shoot.background));
+        chapters.forEach((ch) => {
+          const ids = ch.indices;
+          const sec = el('section', { class: 'folio-sec' });
+          if (ids.length === 1) {
+            sec.append(el('div', { class: 'folio-matte-solo' },
+              el('div', { class: 'folio-matte-copy' },
+                el('span', { class: 'folio-num' }, ch.num),
+                el('h2', { class: 'folio-title' }, ch.title),
+                el('p', { class: 'folio-copy' }, ch.sub),
+              ),
+              figFrame(ids[0], '(min-width: 960px) 58vw, 94vw', 'folio-matte'),
+            ));
+          } else {
+            sec.append(
+              el('header', { class: 'folio-sec-head' },
+                el('span', { class: 'folio-num' }, ch.num),
+                el('h2', { class: 'folio-title' }, ch.title),
+                el('p', { class: 'folio-copy' }, ch.sub),
+              ),
+              el('div', { class: 'folio-spread' },
+                figFrame(ids[0], '(min-width: 960px) 44vw, 94vw', 'folio-matte'),
+                figFrame(ids[1], '(min-width: 960px) 44vw, 94vw', 'folio-matte folio-matte--drop'),
+              ),
+            );
+          }
+          host.append(sec);
+        });
+      }
+      modeEditorial.append(host);
+    };
+
+    const buildKeepsake = () => {
+      const host = el('div', { class: 'wrap ks-host' });
+      chapters.forEach((ch) => {
+        const sec = el('section', { class: 'ks-chapter' },
+          el('header', { class: 'ks-head' },
+            el('span', { class: 'ks-num' }, `MEMORIES · ${ch.num}`),
+            el('h2', { class: 'ks-title' }, ch.title),
+            el('p', { class: 'ks-sub' }, ch.sub),
+          ),
+        );
+        const ids = ch.indices;
+        const makePrint = (idx, sizes, cls = '') => figFrame(idx, sizes, `ks-print ${cls}`.trim(), { prefix: `#${pad2(idx + 1)}`, capClass: 'ks-cap' });
+        if (ids.length === 3) {
+          sec.append(
+            makePrint(ids[0], '(min-width: 960px) 78vw, 94vw', 'ks-hero-print'),
+            el('div', { class: 'ks-pair-tilt' },
+              makePrint(ids[1], '(min-width: 960px) 44vw, 94vw', 'ks-tilt-l'),
+              makePrint(ids[2], '(min-width: 960px) 44vw, 94vw', 'ks-tilt-r'),
+            ),
+          );
+        } else if (ids.length === 4) {
+          sec.append(el('div', { class: 'ks-grid-2' },
+            ...ids.map((idx, j) => makePrint(idx, '(min-width: 960px) 44vw, 94vw', j % 2 ? 'ks-tilt-r' : 'ks-tilt-l')),
+          ));
+        } else {
+          sec.append(el('div', { class: 'ks-pair-tilt' },
+            ...ids.map((idx, j) => makePrint(idx, '(min-width: 960px) 44vw, 94vw', j % 2 ? 'ks-tilt-r' : 'ks-tilt-l')),
+          ));
+        }
+        host.append(sec);
+      });
+      modeEditorial.append(host);
+    };
+
+    const buildLookbook = () => {
+      const variant = shoot.variant || 'street';
+      const prefix = variant === 'street' ? 'LOOK' : 'PLATE';
+      const host = el('div', { class: `wrap lbk-wrap lbk--${variant}` },
+        el('p', { class: 'lbk-banner' }, variant === 'street' ? `SAIGON STREET EDITORIAL · ${pad2(total)} LOOKS` : `COMMENCEMENT PORTRAIT FOLIO · ${pad2(total)} PLATES`),
+      );
+      chapters.forEach((ch) => {
+        const sec = el('section', { class: 'lbk-sec' },
+          el('header', { class: 'lbk-head' },
+            el('span', { class: 'lbk-num-tag' }, ch.num),
+            el('h2', { class: 'lbk-title' }, ch.title),
+            el('p', { class: 'lbk-sub' }, ch.sub),
+          ),
+        );
+        const ids = ch.indices;
+        const makeLook = (idx, sizes, cls = '') => {
+          const wrap = el('div', { class: `lbk-item ${cls}`.trim() },
+            el('span', { class: 'lbk-ghost', 'aria-hidden': 'true' }, pad2(idx + 1)),
+            figFrame(idx, sizes, 'lbk-frame', { prefix: `${prefix} ${pad2(idx + 1)}` }),
+          );
+          return wrap;
+        };
+        if (ids.length === 1) {
+          const p = ordered[ids[0]];
+          sec.append(makeLook(ids[0], '(min-width: 960px) 72vw, 94vw', p.h > p.w ? 'lbk-feature' : 'lbk-wide'));
+        } else {
+          for (let i = 0; i < ids.length; i += 2) {
+            if (i + 1 < ids.length) {
+              sec.append(el('div', { class: 'lbk-pair' },
+                makeLook(ids[i], '(min-width: 960px) 40vw, 94vw', 'lbk-pair-a'),
+                makeLook(ids[i + 1], '(min-width: 960px) 40vw, 94vw', 'lbk-pair-b'),
+              ));
+            } else {
+              sec.append(makeLook(ids[i], '(min-width: 960px) 520px, 94vw', 'lbk-feature'));
+            }
+          }
+        }
+        host.append(sec);
+      });
+      modeEditorial.append(host);
+    };
+
+    const buildProgram = () => {
       const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
       const acts = ordered.slice(1).map((p, k) => ({ p, idx: k + 1 }));
       const progIndex = el('nav', { class: 'prog-index', 'aria-label': 'Concert program acts' },
@@ -851,58 +1170,23 @@
         progList.append(card);
       }
       modeEditorial.append(el('div', { class: 'wrap' }, progIndex), progList);
+    };
+
+    const CURATE = {
+      program: buildProgram,
+      arena: buildArena,
+      heritage: buildHeritage,
+      zine: buildZine,
+      folio: buildFolio,
+      keepsake: buildKeepsake,
+      lookbook: buildLookbook,
+    };
+    if (CURATE[shoot.layout]) {
+      CURATE[shoot.layout]();
     } else {
       const spreads = el('div', { class: 'ed-spreads' });
-      const makeFigure = (localIdx, sizes, cls = '', eager = false) => {
-        const p = ordered[localIdx];
-        const fig = el('figure', { class: `ed-figure ${cls}`.trim(), 'data-fig-num': pad2(localIdx + 1) });
-        const btn = makeFrameButton(localIdx, sizes, 'ed-frame', eager);
-        btn.style.setProperty('--ar', p.w / p.h);
-        const cap = el('figcaption', { class: 'ed-cap' },
-          el('span', { class: 'ed-fig' }, `FIG. ${pad2(localIdx + 1)}`),
-          el('span', { class: 'ed-alt' }, p.alt),
-        );
-        fig.append(btn, cap);
-        return fig;
-      };
-
-      if (rest.length <= 2) {
-        for (let idx = 1; idx < total; idx++) {
-          spreads.append(el('div', { class: 'wrap' }, makeFigure(idx, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
-        }
-      } else {
-        let i = 1;
-        let step = 0;
-        while (i < total) {
-          const rem = total - i;
-          const pat = step % 5;
-          if (pat === 0 && rem >= 2) {
-            const primary = makeFigure(i, '(min-width: 960px) 56vw, 94vw', 'ed-asym-main');
-            const inset = makeFigure(i + 1, '(min-width: 960px) 32vw, 94vw', 'ed-asym-inset');
-            spreads.append(el('div', { class: 'wrap ed-asym' }, primary, inset));
-            i += 2;
-          } else if (pat === 1 && ordered[i].w > ordered[i].h * 1.12) {
-            spreads.append(makeFigure(i, '100vw', 'ed-cinema'));
-            i += 1;
-          } else if (pat === 2 && rem >= 2) {
-            const left = makeFigure(i, '(min-width: 760px) 46vw, 94vw', 'ed-stagger-a');
-            const right = makeFigure(i + 1, '(min-width: 760px) 46vw, 94vw', 'ed-stagger-b');
-            spreads.append(el('div', { class: 'wrap ed-stagger' }, left, right));
-            i += 2;
-          } else if (pat === 3 && rem >= 3) {
-            const anchor = makeFigure(i, '(min-width: 960px) 54vw, 94vw', 'ed-trio-a');
-            const stack = el('div', { class: 'ed-trio-stack' },
-              makeFigure(i + 1, '(min-width: 960px) 36vw, 94vw', 'ed-trio-b'),
-              makeFigure(i + 2, '(min-width: 960px) 36vw, 94vw', 'ed-trio-c'),
-            );
-            spreads.append(el('div', { class: 'wrap ed-trio' }, anchor, stack));
-            i += 3;
-          } else {
-            spreads.append(el('div', { class: 'wrap' }, makeFigure(i, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
-            i += 1;
-          }
-          step += 1;
-        }
+      for (let idx = 1; idx < total; idx++) {
+        spreads.append(el('div', { class: 'wrap' }, figFrame(idx, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
       }
       modeEditorial.append(spreads);
     }
@@ -1045,16 +1329,40 @@
 
   const renderMore = () => {
     applyAmbientTheme('other');
+    const jump = el('nav', { class: 'more-jump', 'aria-label': 'Archive sets' },
+      ...more.map((s) => {
+        const t = getTheme(s.slug);
+        return el('a', { class: 'more-jump-pill', href: `#set-${s.slug}`, style: `--ev-accent:${t.accent}` },
+          el('i', { 'aria-hidden': 'true' }),
+          s.title,
+          el('span', {}, pad2(s.photos.length)),
+        );
+      }),
+    );
     const head = el('div', { class: 'story-more-head wrap' },
       el('div', { class: 'story-topbar' }, backLink()),
       buildPlate({ slug: 'other', title: 'More moments', variant: 'story', headingTag: 'h1', headingId: 'story-title' }),
       el('p', { class: 'more-intro' }, 'Smaller sets from concerts, fan meetings and the street.'),
+      jump,
     );
     $('story').append(head);
+
+    const makeMoreFigure = (p, sizes, ctx, cls = '') => {
+      const btn = photoButton(p, sizes, ctx, 'cur-btn');
+      btn.style.setProperty('--ar', p.w / p.h);
+      return el('figure', { class: `cur-fig ${cls}`.trim() },
+        btn,
+        el('figcaption', { class: 'cur-cap' },
+          el('span', { class: 'cur-fig-num' }, ratioLabel(p.w, p.h)),
+          el('span', { class: 'cur-fig-alt' }, p.alt),
+        ),
+      );
+    };
 
     const listWrap = el('div', { class: 'wrap' });
     for (const s of more) {
       const ctx = { slug: s.slug, title: s.title };
+      const t = getTheme(s.slug);
       const divider = buildPlate({
         slug: s.slug,
         title: s.title,
@@ -1064,7 +1372,33 @@
         headingTag: 'h2',
         headingId: `set-${s.slug}`,
       });
-      listWrap.append(el('section', { class: 'more-set', 'aria-labelledby': `set-${s.slug}` }, divider, justifiedRows(s.photos, ctx)));
+      let body;
+      if (s.slug === '5am-concert') {
+        body = el('div', { class: 'more-triptych' },
+          makeMoreFigure(s.photos[0], '(min-width: 960px) 84vw, 94vw', ctx, 'more-triptych-lead'),
+          el('div', { class: 'more-triptych-row' },
+            makeMoreFigure(s.photos[1], '(min-width: 960px) 44vw, 94vw', ctx),
+            makeMoreFigure(s.photos[2], '(min-width: 960px) 44vw, 94vw', ctx),
+          ),
+        );
+      } else if (s.slug === 'ai-phuong') {
+        body = el('div', { class: 'more-cinema' },
+          el('div', { class: 'more-cinema-stage' },
+            makeMoreFigure(s.photos[0], '(min-width: 960px) 45vw, 94vw', ctx),
+            makeMoreFigure(s.photos[1], '(min-width: 960px) 45vw, 94vw', ctx),
+          ),
+          makeMoreFigure(s.photos[2], '(min-width: 960px) 620px, 94vw', ctx, 'more-cinema-detail'),
+        );
+      } else {
+        body = el('div', { class: 'more-sheet' },
+          el('div', { class: 'more-sheet-head' }, el('span', {}, `35MM ARCHIVE ROLL · ${pad2(s.photos.length)} EXPOSURES`), el('span', {}, 'HCMC')),
+          justifiedRows(s.photos, ctx),
+        );
+      }
+      const sec = el('section', { class: 'more-set', 'aria-labelledby': `set-${s.slug}`, style: `--ev-accent:${t.accent}` }, divider, body);
+      sec.addEventListener('pointerenter', () => setAmbient(t.accent));
+      sec.addEventListener('pointerleave', () => setAmbient('#e8f566'));
+      listWrap.append(sec);
     }
     $('story').append(listWrap, nextLink('more'));
     setMeta('More moments — Dg.Twng', 'Smaller sets from concerts, fan meetings and the street, photographed by Dg.Twng in Ho Chi Minh City.');
