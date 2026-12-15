@@ -410,7 +410,10 @@
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   list.addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key !== 'Escape') return;
+    const inside = list.contains(document.activeElement);
+    setMenu(false);
+    if (inside) toggle.focus();
   });
 
   /* Pick the view: ?shoot=<slug> or ?shoot=more shows a story, anything else the landing page. */

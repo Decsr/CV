@@ -9,7 +9,7 @@ A static personal CV and portfolio site for Truong Nguyen Hoang Long, published 
 - `site.js` renders the pages from that data.
 - `styles.css` holds all styles.
 - `cv.pdf` is the downloadable CV. It is generated outside this repo and committed as is.
-- `favicon.svg` and `assets/og-image.png` are the tab icon and the link preview image.
+- `favicon.svg` and `assets/og-image.png` are the tab icon and the CV page's link preview image. The photography page uses `assets/og-photography.jpg` as its link preview, generated outside the repo.
 
 ## Preview locally
 
