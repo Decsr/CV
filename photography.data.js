@@ -3,7 +3,7 @@
 //
 // Shape:
 //   brand, tagline, email      shown in the header, hero and contact section
-//   instagram, facebook        { handle, url }
+//   instagram                  { handle, url }
 //   hero                       { slug, file, w, h, alt, focal, spotlight }  the big photo; focal is its CSS object-position,
 //                              spotlight the "x% y%" centre of the dark vignette that lifts the subject
 //   highlights                 [{ slug, file, w, h, alt }]  the strip under the hero; each links to ?shoot=<slug>
@@ -22,19 +22,15 @@ window.PHOTO_DATA = {
     "handle": "@dec.sr",
     "url": "https://www.instagram.com/dec.sr/"
   },
-  "facebook": {
-    "handle": "dg.twng",
-    "url": "https://www.facebook.com/dg.twng"
-  },
   "email": "truongnguyenhoanglong@gmail.com",
   "hero": {
-    "slug": "cam-by-8",
-    "file": "assets/photography/cam-by-8/01",
+    "slug": "bhbh",
+    "file": "assets/photography/bhbh/01",
     "w": 2048,
-    "h": 1365,
-    "alt": "Couple embracing in a dark crowd, phones raised around them",
-    "focal": "52% 45%",
-    "spotlight": "52% 45%"
+    "h": 1464,
+    "alt": "Three people in ornate orange and red court costumes smiling in a crowd",
+    "focal": "50% 26%",
+    "spotlight": "50% 34%"
   },
   "highlights": [
     {
@@ -382,11 +378,44 @@ window.PHOTO_DATA = {
       "title": "GNV",
       "year": "2026",
       "genre": "Stage",
-      "group": "more",
+      "group": "story",
+      "layout": "program",
+      "focal": "50% 16%",
       "role": "Photographer",
-      "background": "Performers on stage at GNV 2026.",
+      "background": "Live stage coverage for CLB Guitar Nhân Văn (USSH) in 2026 — spanning folk-rock, dark ballad, vocal ensembles, acoustic duets and the full instrumental band across five concert acts.",
       "photos": [
-        {"file": "assets/photography/gnv/01", "w": 1367, "h": 2048, "lead": true, "alt": "Singer in a dark floral dress smiling and holding a microphone with both hands"}
+        {"file": "assets/photography/gnv/01", "w": 1367, "h": 2048, "lead": true, "alt": "Singer in a dark floral dress smiling and holding a microphone with both hands"},
+        {
+          "file": "assets/photography/gnv/02", "w": 1151, "h": 2048, "lead": false,
+          "alt": "Six-frame crimson stage composite featuring bamboo flute, drums, acoustic strings and vocalists in red",
+          "act": "ACT I", "chapter": "Crimson Folk & Fire", "frames": "6-frame composite", "mood": "Folk · Rock", "accent": "#e11d48",
+          "note": "Bamboo flute, drums, acoustic strings and fiery red-lit vocals opening the night with traditional-meets-rock energy."
+        },
+        {
+          "file": "assets/photography/gnv/03", "w": 1449, "h": 2048, "lead": false,
+          "alt": "Four-frame dramatic monochrome and dark-stage composite of singers in black lace and veil",
+          "act": "ACT II", "chapter": "Nocturne in Lace", "frames": "4-frame composite", "mood": "Dark Ballad", "accent": "#cbd5e1",
+          "note": "High-contrast monochrome shadows, black lace and intimate spotlight ballads."
+        },
+        {
+          "file": "assets/photography/gnv/04", "w": 1449, "h": 2048, "lead": false,
+          "alt": "Five-frame diamond composite of vocalists singing under starry cobalt and crimson lights",
+          "act": "ACT III", "chapter": "Starlight Ensemble", "frames": "5-frame diamond", "mood": "Vocal Showcase", "accent": "#818cf8",
+          "note": "Five vocalists taking center stage under starry cobalt lights and crimson accents."
+        },
+        {
+          "file": "assets/photography/gnv/05", "w": 1365, "h": 2048, "lead": false,
+          "alt": "Seven-frame composite of singers and guitarists in white attire performing acoustic duets and encore moments",
+          "act": "ACT IV", "chapter": "White Acoustic & Encore", "frames": "7-frame composite", "mood": "Acoustic · Duets", "accent": "#f59e0b",
+          "note": "Crisp white attire, unplugged harmonies, guitar duets and candid smiles across the stage."
+        },
+        {
+          "file": "assets/photography/gnv/06", "w": 1365, "h": 2048, "lead": false,
+          "alt": "Nine-frame 3x3 composite of the full Guitar Nhân Văn band on keytar, keyboard, đàn tranh, drums, guitar, flute and bass",
+          "act": "ACT V", "chapter": "The Band Roster", "frames": "9-frame 3×3 contact", "mood": "Instrumentalists", "accent": "#f43f5e", "finale": true,
+          "note": "Every instrumentalist behind the sound — keytar, keyboard, đàn tranh, drums, electric guitar, bamboo flute and bass.",
+          "credits": ["Keytar", "Keyboard", "Đàn Tranh", "Drums", "Electric Guitar", "Flute", "Bass"]
+        }
       ]
     },
     {

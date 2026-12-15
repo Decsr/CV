@@ -296,9 +296,9 @@
   const renderHero = () => {
     const { hero, instagram } = data;
     const slides = [
-      { slug: hero.slug, file: hero.file, w: hero.w, h: hero.h, alt: hero.alt, focal: hero.focal || '52% 45%', spotlight: hero.spotlight || '52% 45%' },
+      { slug: hero.slug, file: hero.file, w: hero.w, h: hero.h, alt: hero.alt, focal: hero.focal || '50% 26%', spotlight: hero.spotlight || '50% 34%' },
       { slug: 'atvncg', file: 'assets/photography/atvncg/04', w: 2048, h: 1365, alt: 'Two performers on a wide stage under a rainbow light bar', focal: '50% 40%', spotlight: '50% 42%' },
-      { slug: 'bhbh', file: 'assets/photography/bhbh/01', w: 2048, h: 1464, alt: 'Three people in ornate Vietnamese court costumes smiling in a crowd', focal: '50% 34%', spotlight: '50% 38%' },
+      { slug: 'cam-by-8', file: 'assets/photography/cam-by-8/01', w: 2048, h: 1365, alt: 'Couple embracing in a dark crowd, phones raised around them', focal: '52% 45%', spotlight: '52% 45%' },
       { slug: 'early-summer', file: 'assets/photography/early-summer/01', w: 2048, h: 1365, alt: 'Woman in a purple dress crouching on sunlit grass among tall trees', focal: '46% 48%', spotlight: '46% 48%' },
     ];
 
@@ -376,16 +376,15 @@
     const track = $('roster-track');
     if (!track) return;
     const items = [
-      ...stories.map((s) => ({ slug: s.slug, title: s.title })),
-      { slug: '5am-concert', title: '5AM Concert' },
-      { slug: 'gnv', title: 'Guitar Nhân Văn' },
+      ...stories.map((s) => ({ slug: s.slug, href: href(s.slug), title: s.slug === 'gnv' ? 'Guitar Nhân Văn' : s.title })),
+      { slug: '5am-concert', href: 'photography.html?shoot=more#set-5am-concert', title: '5AM Concert' },
     ];
     const makeGroup = (hidden = false) => {
       const group = el('div', { class: 'roster-group', ...(hidden ? { 'aria-hidden': 'true' } : {}) });
       for (const item of items) {
         const t = getTheme(item.slug);
         group.append(
-          el('a', { class: 'roster-item', href: href(item.slug), style: `--ev-accent:${t.accent}`, ...(hidden ? { tabindex: '-1' } : {}) },
+          el('a', { class: 'roster-item', href: item.href, style: `--ev-accent:${t.accent}`, ...(hidden ? { tabindex: '-1' } : {}) },
             el('i', { 'aria-hidden': 'true' }),
             item.title.toUpperCase(),
           ),
@@ -418,8 +417,9 @@
       { span: 'ex-span-5', ar: '4 / 5', offset: true },
       { span: 'ex-span-6', ar: '3 / 2', offset: false },
       { span: 'ex-span-6', ar: '3 / 2', offset: false },
-      { span: 'ex-span-5', ar: '4 / 5', offset: false },
-      { span: 'ex-span-7', ar: '16 / 10', offset: false },
+      { span: 'ex-span-6', ar: '4 / 5', offset: false },
+      { span: 'ex-span-6', ar: '4 / 5', offset: true },
+      { span: 'ex-span-12', ar: '3 / 2', offset: false, wide: true },
     ];
 
     const exhibition = $('cards');
@@ -427,10 +427,12 @@
     const preview = $('index-preview');
     const entries = [];
 
-    const addEntry = ({ slug, linkSlug, title, genre, year, count, cover, idx }) => {
+    const addEntry = ({ slug, linkSlug, title, genre, year, count, cover, idx, focal }) => {
       const t = getTheme(slug);
       const slot = LAYOUT_CYCLE[idx % LAYOUT_CYCLE.length];
+      const imgPos = focal || (cover.h > cover.w ? '50% 22%' : '50% 50%');
       const img = image(cover, { sizes: '(min-width: 961px) 52vw, 94vw', alt: cover.alt });
+      img.style.setProperty('--img-pos', imgPos);
       develop(img);
 
       const plate = buildPlate({
@@ -442,7 +444,7 @@
         headingTag: 'h3',
       });
 
-      const cardLink = el('a', { class: 'card', href: href(linkSlug), style: themeStyle(t) },
+      const cardLink = el('a', { class: `card${slot.wide ? ' card--wide' : ''}`, href: href(linkSlug), style: themeStyle(t) },
         el('span', { class: 'ex-media', style: `--card-ar:${slot.ar}` },
           el('span', { class: 'ex-index' }, pad2(idx + 1)),
           img,
@@ -469,7 +471,7 @@
       row.addEventListener('pointerenter', (e) => {
         setAmbient(t.accent);
         if (preview) {
-          preview.replaceChildren(el('img', { src: `${cover.file}-800.webp`, alt: '' }));
+          preview.replaceChildren(el('img', { src: `${cover.file}-800.webp`, alt: '', style: `--img-pos:${imgPos}` }));
           preview.style.setProperty('--px', `${Math.min(window.innerWidth - 260, e.clientX + 24)}px`);
           preview.style.setProperty('--py', `${Math.max(84, Math.min(window.innerHeight - 320, e.clientY - 120))}px`);
           preview.classList.add('is-visible');
@@ -492,7 +494,7 @@
 
     stories.forEach((s, idx) => {
       const lead = s.photos.find((p) => p.lead) || s.photos[0];
-      addEntry({ slug: s.slug, linkSlug: s.slug, title: s.title, genre: s.genre, year: s.year, count: s.photos.length, cover: lead, idx });
+      addEntry({ slug: s.slug, linkSlug: s.slug, title: s.title, genre: s.genre, year: s.year, count: s.photos.length, cover: lead, idx, focal: s.focal });
     });
     if (more.length) {
       const totalMore = more.reduce((n, s) => n + s.photos.length, 0);
@@ -505,6 +507,7 @@
         count: totalMore,
         cover: more[0].photos[0],
         idx: stories.length,
+        focal: '50% 28%',
       });
     }
 
@@ -572,15 +575,21 @@
 
   /* About, Capabilities & Contact */
   const renderAboutAndContact = () => {
-    const { about, services, highlights, facebook, email } = data;
+    const { about, services, highlights, email } = data;
     $('about-text').append(...about.map((t) => el('p', {}, t)));
 
     const accentPair = [highlights[0], highlights[8] || highlights[1]].filter(Boolean);
     $('about-frames').append(
       ...accentPair.map((h) => {
+        const portrait = h.h > h.w;
         const img = image(h, { sizes: '(min-width: 961px) 24vw, 90vw' });
+        img.style.setProperty('--img-pos', portrait ? '50% 16%' : '50% 28%');
         develop(img);
-        return el('a', { href: href(h.slug), 'aria-label': `${titleOf(h.slug)}, ${h.alt}` }, img);
+        return el('a', {
+          href: href(h.slug),
+          style: `--af-ar:${portrait ? '4 / 5' : '3 / 2'}`,
+          'aria-label': `${titleOf(h.slug)}, ${h.alt}`,
+        }, img);
       }),
     );
 
@@ -604,7 +613,6 @@
       }).catch(() => {});
     });
     $('contact-links').append(
-      el('a', { class: 'text-link', href: facebook.url, target: '_blank', rel: 'noopener' }, `${facebook.handle} on Facebook`),
       el('a', { class: 'text-link', href: `mailto:${email}` }, email),
       copyBtn,
     );
@@ -743,9 +751,10 @@
     }
 
     /* Sticky 3-Mode Toolbar */
+    const isProgram = shoot.layout === 'program';
     const liveFrameEl = el('span', { class: 'story-live-frame', id: 'story-live-frame' }, `FIG. 01 / ${pad2(total)}`);
     const modeMeta = [
-      ['editorial', 'Editorial'],
+      ['editorial', isProgram ? 'Show Program' : 'Editorial'],
       ['filmstrip', '35mm Filmstrip'],
       ['contact', 'Contact Sheet'],
     ];
@@ -763,64 +772,140 @@
       ),
     );
 
-    /* Mode 1: Editorial Monograph Spreads */
+    /* Mode 1: Concert Program / Show Acts OR Editorial Monograph Spreads */
     const modeEditorial = el('div', { class: 'story-mode-panel', id: 'mode-editorial' });
     if (!isPortrait && shoot.background) {
       modeEditorial.append(el('div', { class: 'wrap' }, el('p', { class: 'story-note' }, shoot.background)));
     }
-    const spreads = el('div', { class: 'ed-spreads' });
-    const makeFigure = (localIdx, sizes, cls = '', eager = false) => {
-      const p = ordered[localIdx];
-      const fig = el('figure', { class: `ed-figure ${cls}`.trim(), 'data-fig-num': pad2(localIdx + 1) });
-      const btn = makeFrameButton(localIdx, sizes, 'ed-frame', eager);
-      btn.style.setProperty('--ar', p.w / p.h);
-      const cap = el('figcaption', { class: 'ed-cap' },
-        el('span', { class: 'ed-fig' }, `FIG. ${pad2(localIdx + 1)}`),
-        el('span', { class: 'ed-alt' }, p.alt),
+    if (isProgram) {
+      const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+      const acts = ordered.slice(1).map((p, k) => ({ p, idx: k + 1 }));
+      const progIndex = el('nav', { class: 'prog-index', 'aria-label': 'Concert program acts' },
+        ...acts.map(({ p, idx }) =>
+          el('a', { class: 'prog-pill', href: `#act-${idx}`, style: `--act-accent:${p.accent || t.accent}` },
+            el('i', { class: 'prog-dot', 'aria-hidden': 'true' }),
+            el('span', { class: 'prog-pill-act' }, p.act || `ACT ${ROMAN[idx - 1] || idx}`),
+            el('span', { class: 'prog-pill-name' }, p.chapter || p.mood || ''),
+          ),
+        ),
       );
-      fig.append(btn, cap);
-      return fig;
-    };
+      const progList = el('div', { class: 'wrap prog-list' });
+      for (const { p, idx } of acts) {
+        const actAccent = p.accent || t.accent;
+        const plateSizes = p.finale ? '(min-width: 960px) 780px, 94vw' : '(min-width: 960px) 52vw, 94vw';
+        const plateBtn = makeFrameButton(idx, plateSizes, 'prog-plate-btn');
+        plateBtn.style.setProperty('--ar', p.w / p.h);
+        const plateWrap = el('div', { class: `prog-plate-wrap${p.finale ? ' prog-plate-wrap--finale' : ''}` },
+          plateBtn,
+          el('span', { class: 'prog-plate-tag' }, `PLATE ${pad2(idx + 1)} · ${ratioLabel(p.w, p.h)}`),
+        );
+        const inspectBtn = el('button', { type: 'button', class: 'prog-inspect' }, 'Inspect full plate ⤢');
+        inspectBtn.addEventListener('click', () => {
+          all[baseIdx + idx].btn = plateBtn;
+          lightbox.open(baseIdx + idx);
+        });
 
-    if (rest.length <= 2) {
-      for (let idx = 1; idx < total; idx++) {
-        spreads.append(el('div', { class: 'wrap' }, makeFigure(idx, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
-      }
-    } else {
-      let i = 1;
-      let step = 0;
-      while (i < total) {
-        const rem = total - i;
-        const pat = step % 5;
-        if (pat === 0 && rem >= 2) {
-          const primary = makeFigure(i, '(min-width: 960px) 56vw, 94vw', 'ed-asym-main');
-          const inset = makeFigure(i + 1, '(min-width: 960px) 32vw, 94vw', 'ed-asym-inset');
-          spreads.append(el('div', { class: 'wrap ed-asym' }, primary, inset));
-          i += 2;
-        } else if (pat === 1 && ordered[i].w > ordered[i].h * 1.12) {
-          spreads.append(makeFigure(i, '100vw', 'ed-cinema'));
-          i += 1;
-        } else if (pat === 2 && rem >= 2) {
-          const left = makeFigure(i, '(min-width: 760px) 46vw, 94vw', 'ed-stagger-a');
-          const right = makeFigure(i + 1, '(min-width: 760px) 46vw, 94vw', 'ed-stagger-b');
-          spreads.append(el('div', { class: 'wrap ed-stagger' }, left, right));
-          i += 2;
-        } else if (pat === 3 && rem >= 3) {
-          const anchor = makeFigure(i, '(min-width: 960px) 54vw, 94vw', 'ed-trio-a');
-          const stack = el('div', { class: 'ed-trio-stack' },
-            makeFigure(i + 1, '(min-width: 960px) 36vw, 94vw', 'ed-trio-b'),
-            makeFigure(i + 2, '(min-width: 960px) 36vw, 94vw', 'ed-trio-c'),
+        let card;
+        if (p.finale) {
+          const credits = p.credits?.length
+            ? el('ul', { class: 'prog-credits' }, ...p.credits.map((c) => el('li', {}, c)))
+            : '';
+          card = el('article', {
+            class: 'prog-finale',
+            id: `act-${idx}`,
+            'data-fig-num': pad2(idx + 1),
+            style: `--act-accent:${actAccent}`,
+          },
+          el('p', { class: 'prog-kicker' },
+            el('i', { class: 'prog-dot', 'aria-hidden': 'true' }),
+            `${p.act || `ACT ${ROMAN[idx - 1] || idx}`} · FINALE · ${p.mood || ''}`,
+          ),
+          el('h2', { class: 'prog-chapter' }, p.chapter || `Set ${idx}`),
+          p.frames ? el('p', { class: 'prog-spec' }, p.frames) : '',
+          plateWrap,
+          p.note ? el('p', { class: 'prog-note prog-note--center' }, p.note) : '',
+          credits,
+          inspectBtn,
           );
-          spreads.append(el('div', { class: 'wrap ed-trio' }, anchor, stack));
-          i += 3;
         } else {
-          spreads.append(el('div', { class: 'wrap' }, makeFigure(i, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
-          i += 1;
+          const side = el('div', { class: 'prog-side' },
+            el('span', { class: 'prog-roman', 'aria-hidden': 'true' }, ROMAN[idx - 1] || String(idx)),
+            el('p', { class: 'prog-kicker' },
+              el('i', { class: 'prog-dot', 'aria-hidden': 'true' }),
+              [p.act || `ACT ${ROMAN[idx - 1] || idx}`, p.mood].filter(Boolean).join(' · '),
+            ),
+            el('h2', { class: 'prog-chapter' }, p.chapter || `Act ${idx}`),
+            p.frames ? el('p', { class: 'prog-spec' }, p.frames) : '',
+            p.note ? el('p', { class: 'prog-note' }, p.note) : '',
+            inspectBtn,
+          );
+          card = el('article', {
+            class: `prog-act${idx % 2 === 0 ? ' prog-act--flip' : ''}`,
+            id: `act-${idx}`,
+            'data-fig-num': pad2(idx + 1),
+            style: `--act-accent:${actAccent}`,
+          }, plateWrap, side);
         }
-        step += 1;
+        card.addEventListener('pointerenter', () => setAmbient(actAccent));
+        card.addEventListener('pointerleave', () => setAmbient(t.accent));
+        progList.append(card);
       }
+      modeEditorial.append(el('div', { class: 'wrap' }, progIndex), progList);
+    } else {
+      const spreads = el('div', { class: 'ed-spreads' });
+      const makeFigure = (localIdx, sizes, cls = '', eager = false) => {
+        const p = ordered[localIdx];
+        const fig = el('figure', { class: `ed-figure ${cls}`.trim(), 'data-fig-num': pad2(localIdx + 1) });
+        const btn = makeFrameButton(localIdx, sizes, 'ed-frame', eager);
+        btn.style.setProperty('--ar', p.w / p.h);
+        const cap = el('figcaption', { class: 'ed-cap' },
+          el('span', { class: 'ed-fig' }, `FIG. ${pad2(localIdx + 1)}`),
+          el('span', { class: 'ed-alt' }, p.alt),
+        );
+        fig.append(btn, cap);
+        return fig;
+      };
+
+      if (rest.length <= 2) {
+        for (let idx = 1; idx < total; idx++) {
+          spreads.append(el('div', { class: 'wrap' }, makeFigure(idx, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
+        }
+      } else {
+        let i = 1;
+        let step = 0;
+        while (i < total) {
+          const rem = total - i;
+          const pat = step % 5;
+          if (pat === 0 && rem >= 2) {
+            const primary = makeFigure(i, '(min-width: 960px) 56vw, 94vw', 'ed-asym-main');
+            const inset = makeFigure(i + 1, '(min-width: 960px) 32vw, 94vw', 'ed-asym-inset');
+            spreads.append(el('div', { class: 'wrap ed-asym' }, primary, inset));
+            i += 2;
+          } else if (pat === 1 && ordered[i].w > ordered[i].h * 1.12) {
+            spreads.append(makeFigure(i, '100vw', 'ed-cinema'));
+            i += 1;
+          } else if (pat === 2 && rem >= 2) {
+            const left = makeFigure(i, '(min-width: 760px) 46vw, 94vw', 'ed-stagger-a');
+            const right = makeFigure(i + 1, '(min-width: 760px) 46vw, 94vw', 'ed-stagger-b');
+            spreads.append(el('div', { class: 'wrap ed-stagger' }, left, right));
+            i += 2;
+          } else if (pat === 3 && rem >= 3) {
+            const anchor = makeFigure(i, '(min-width: 960px) 54vw, 94vw', 'ed-trio-a');
+            const stack = el('div', { class: 'ed-trio-stack' },
+              makeFigure(i + 1, '(min-width: 960px) 36vw, 94vw', 'ed-trio-b'),
+              makeFigure(i + 2, '(min-width: 960px) 36vw, 94vw', 'ed-trio-c'),
+            );
+            spreads.append(el('div', { class: 'wrap ed-trio' }, anchor, stack));
+            i += 3;
+          } else {
+            spreads.append(el('div', { class: 'wrap' }, makeFigure(i, '(min-width: 960px) 920px, 94vw', 'ed-solo')));
+            i += 1;
+          }
+          step += 1;
+        }
+      }
+      modeEditorial.append(spreads);
     }
-    modeEditorial.append(spreads);
 
     /* Mode 2: 35mm Interactive Filmstrip */
     const modeFilmstrip = el('div', { class: 'story-mode-panel filmstrip-panel', id: 'mode-filmstrip', hidden: '' });
