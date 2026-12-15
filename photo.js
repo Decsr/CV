@@ -17,7 +17,7 @@
     const wrap = document.createElement('span');
     wrap.className = 'ev-emblem';
     wrap.setAttribute('aria-hidden', 'true');
-    wrap.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${pathMarkup}</svg>`;
+    wrap.innerHTML = `<svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${pathMarkup}</svg>`;
     return wrap;
   };
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -25,23 +25,23 @@
   const href = (slug) => `photography.html?shoot=${encodeURIComponent(slug)}`;
 
   const EMBLEMS = {
-    shield: '<path d="M12 2.5L4 6v5.5c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5V6l-8-3.5z"/><path d="M12 7.5c1.8 2 2.5 3.6 2.5 5.2a2.5 2.5 0 1 1-5 0c0-1.6.7-3.2 2.5-5.2z" fill="currentColor" stroke="none"/>',
-    theatre: '<path d="M12 2l2.1 5.9L20 6l-2.9 5.5L22 14l-5.7 1.6L18 21l-5.2-3.4L12 22l-.8-4.4L6 21l1.7-5.4L2 14l4.9-2.5L4 6l5.9 1.9z"/>',
-    vinyl: '<circle cx="10.5" cy="12" r="7.5"/><circle cx="10.5" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M19 4.5a5 5 0 0 0 0 8 4 4 0 0 1 0-8z" fill="currentColor" stroke="none"/>',
-    bolt: '<path d="M13.5 2L5.5 13h6l-1 9 8-11h-6z" fill="currentColor" stroke="none"/>',
-    lotus: '<path d="M12 4c2.2 2.8 3 5.2 3 7.5 0 2-1.3 3.5-3 3.5s-3-1.5-3-3.5C9 9.2 9.8 6.8 12 4z"/><path d="M5.5 8.5c2.6.8 4.4 2.4 5.2 4.6M18.5 8.5c-2.6.8-4.4 2.4-5.2 4.6"/><path d="M4 15.5c2.5.4 5 1.5 8 3.5 3-2 5.5-3.1 8-3.5"/>',
-    drum: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>',
-    blossom: '<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><path d="M12 3.5c1.5 0 2.5 1.6 1.8 3.2L12 10l-1.8-3.3C9.5 5.1 10.5 3.5 12 3.5zM20 9.5c.5 1.4-.6 2.9-2.4 2.7L14 11.7l2.5-2.7c1.2-1.3 3-.9 3.5.5zM17 19c-1.1 1-2.9.4-3.3-1.3L13 14l3.7 1.3c1.6.6 1.5 2.7.3 3.7zM7 19c-1.2-1-1.3-3.1.3-3.7L11 14l-.7 3.7C9.9 19.4 8.1 20 7 19zM4 9.5c.5-1.4 2.3-1.8 3.5-.5L10 11.7l-3.6.5C4.6 12.4 3.5 10.9 4 9.5z"/>',
-    sunleaf: '<path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1M3 12h3M18 12h3"/><path d="M8.5 19.5c0-4.2 3.3-7.5 7.5-7.5 0 4.2-3.3 7.5-7.5 7.5z"/><path d="M8.5 19.5L13 15"/>',
-    grad: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.5v4.8c0 1.6 2.5 2.7 5.5 2.7s5.5-1.1 5.5-2.7v-4.8M20 10.5v5.5"/>',
-    beams: '<path d="M4 20L10.5 4h3L20 20M7.5 20L14 4M16.5 20L10 4"/><circle cx="12" cy="5.5" r="1.5" fill="currentColor" stroke="none"/>',
-    chili: '<path d="M16.5 5c1.2-1 2.8-1 4 0M17.5 5.5c.6 5.5-3.2 12-11.5 14 2.5-3.2 4.3-6.4 5-10.2.5-2.6 3.5-4.8 6.5-3.8z" fill="currentColor" fill-opacity="0.22"/><path d="M16.5 5c1.2-1 2.8-1 4 0M17.5 5.5c.6 5.5-3.2 12-11.5 14 2.5-3.2 4.3-6.4 5-10.2.5-2.6 3.5-4.8 6.5-3.8z"/>',
-    cactus: '<path d="M12 20V5a2 2 0 0 1 4 0v15M12 12H8a2 2 0 0 1-2-2V8.5M16 11h2.5a1.5 1.5 0 0 0 1.5-1.5V8M7 20h12"/>',
-    viewfinder: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="2.8"/>',
-    pick: '<path d="M12 3.5c4.6 0 7.5 2.2 7.5 6 0 4.3-4.6 9.8-7.5 11-2.9-1.2-7.5-6.7-7.5-11 0-3.8 2.9-6 7.5-6z"/><circle cx="12" cy="10" r="2.2"/>',
-    dawn: '<path d="M3 16h18M6.5 16a5.5 5.5 0 0 1 11 0"/><path d="M12 4.5v3M6.3 7.8l1.8 1.8M17.7 7.8l-1.8 1.8M4 19.5h16"/>',
-    note: '<path d="M9.5 17.5V6l9-2v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/>',
-    film: '<rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M7.5 5v14M16.5 5v14M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/>',
+    shield: '<path d="M18 3.5L6.5 8.5v8c0 7.5 4.8 13.4 11.5 16 6.7-2.6 11.5-8.5 11.5-16v-8L18 3.5z" stroke="var(--ev-accent2)"/><path d="M18 9c3.8 4 5.5 7.4 5.5 10.6a5.5 5.5 0 1 1-11 0c0-2.5 1.1-5 2.7-7.1.3 1.8 1.3 2.8 2.2 2.8-.6-2.4-.2-4.6.6-6.3z" fill="currentColor" stroke="none"/><path d="M18 17c1.6 1.7 2.2 3 2.2 4.3a2.2 2.2 0 1 1-4.4 0c0-1.3.7-2.6 2.2-4.3z" fill="var(--ev-bg, #120606)" stroke="none"/>',
+    theatre: '<circle cx="18" cy="18" r="14" stroke="var(--ev-accent2)" stroke-dasharray="3.5 2.5"/><path d="M18 17.5a4.8 4.8 0 1 0-4.8-4.8c0 2.6 2.1 4.4 4.8 4.8zm0 0a5.4 5.4 0 1 1-5.4 5.4c0-2.8 2.3-4.9 5.4-5.4z" stroke-width="2.1"/><circle cx="8" cy="11" r="1.4" fill="var(--ev-accent2)" stroke="none"/><circle cx="28" cy="11" r="1.4" fill="var(--ev-accent2)" stroke="none"/>',
+    vinyl: '<circle cx="18" cy="18" r="13.5" stroke="var(--ev-accent2)"/><circle cx="18" cy="18" r="9.2" stroke="var(--ev-accent2)" opacity="0.55"/><circle cx="18" cy="18" r="4.8" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.6" fill="var(--ev-bg, #121c2e)" stroke="none"/><path d="M10.5 25.5a10.5 10.5 0 0 1-2.8-9" stroke-width="2"/>',
+    bolt: '<rect x="8.5" y="8.5" width="19" height="19" rx="1.5" transform="rotate(45 18 18)" stroke="var(--ev-accent2)"/><path d="M20.5 6.5L11.5 19.5h6.2L15.5 29.5l9-13h-6.2z" fill="currentColor" stroke="none"/>',
+    lotus: '<rect x="5" y="5" width="26" height="26" rx="2" stroke="var(--ev-accent2)" stroke-dasharray="6 3"/><path d="M18 8c3.2 4 4.4 7.5 4.4 10.6 0 2.8-1.9 4.9-4.4 4.9s-4.4-2.1-4.4-4.9C13.6 15.5 14.8 12 18 8z" fill="currentColor" fill-opacity="0.24"/><path d="M8.5 14.5c3.8 1.2 6.2 3.3 7.5 6.4M27.5 14.5c-3.8 1.2-6.2 3.3-7.5 6.4"/><path d="M7.5 25c3.6.5 7 1.8 10.5 3.8 3.5-2 6.9-3.3 10.5-3.8" stroke="var(--ev-accent2)"/>',
+    drum: '<path d="M6.5 15.5L11 7.5l4.2 3.3h5.6L25 7.5l4.5 8v8.5c0 4.5-4.8 7.5-11.5 7.5S6.5 28.5 6.5 24v-8.5z"/><circle cx="18" cy="6.5" r="2.2" fill="var(--ev-accent2)" stroke="none"/><circle cx="13" cy="18" r="2.1" fill="currentColor" stroke="none"/><circle cx="23" cy="18" r="2.1" fill="currentColor" stroke="none"/><path d="M12.5 24.5h11" stroke="var(--ev-accent2)" stroke-width="2"/>',
+    blossom: '<circle cx="18" cy="14" r="2.3" fill="var(--ev-accent2)" stroke="none"/><path d="M18 5c2 0 3.1 2 2.2 4L18 12.2 15.8 9C14.9 7 16 5 18 5zM26.5 11.2c.6 1.8-.8 3.6-2.9 3.4l-4-.6 2.8-3.1c1.4-1.5 3.5-1.1 4.1.3zM23.5 21.8c-1.3 1.3-3.5.6-4-1.5L18.6 16l4.4 1.6c1.9.8 1.8 3.1.5 4.2zM12.5 21.8c-1.3-1.1-1.4-3.4.5-4.2L17.4 16l-.9 4.3c-.5 2.1-2.7 2.8-4 1.5zM9.5 11.2c.6-1.4 2.7-1.8 4.1-.3l2.8 3.1-4 .6c-2.1.2-3.5-1.6-2.9-3.4z" fill="currentColor" fill-opacity="0.22"/><path d="M6.5 29c3.5-2.8 7.4-4 11.5-4s8 1.2 11.5 4H6.5z" stroke="var(--ev-accent2)"/>',
+    sunleaf: '<circle cx="18" cy="18" r="13.5" stroke="var(--ev-accent2)" opacity="0.7"/><path d="M18 6v3M9.5 9.5l2.1 2.1M26.5 9.5l-2.1 2.1" stroke="var(--ev-accent2)"/><path d="M11 26.5c0-6.8 5.2-11.5 12.5-11.5 0 6.8-5.2 11.5-12.5 11.5z" fill="currentColor" fill-opacity="0.24"/><path d="M11 26.5L21 17"/>',
+    grad: '<path d="M7.5 18v7c0 4.5 4.5 7 10.5 7s10.5-2.5 10.5-7v-7" stroke="var(--ev-accent2)"/><path d="M4.5 13.5L18 7l13.5 6.5L18 20 4.5 13.5z" fill="currentColor" fill-opacity="0.22"/><path d="M29 15v8.5" stroke="var(--ev-accent2)"/>',
+    beams: '<path d="M6.5 29.5L15 6.5h6l8.5 23M12 29.5L20 6.5M24 29.5L16 6.5" stroke="var(--ev-accent2)" opacity="0.85"/><path d="M18 8l2.1 4.6 4.9.6-3.6 3.4 1 4.9-4.4-2.4-4.4 2.4 1-4.9-3.6-3.4 4.9-.6z" fill="currentColor" stroke="none"/>',
+    chili: '<path d="M24 7c1.6-1.4 3.8-1.4 5.2.2M25.5 7.8c.9 7.8-4.5 17-16.5 19.7 3.5-4.4 6-8.8 7-14.2.7-3.6 5-6.8 9.5-5.5z" fill="currentColor" fill-opacity="0.28"/><path d="M8.5 15l3-3.5 2 3.2L17 11" stroke="var(--ev-accent2)"/>',
+    cactus: '<rect x="5" y="5" width="26" height="26" rx="5" stroke="var(--ev-accent2)" opacity="0.7"/><path d="M18 28V11.5a2.6 2.6 0 0 1 5.2 0V28M18 19h-4.5a2.5 2.5 0 0 1-2.5-2.5V14M23.2 17h3a2 2 0 0 0 2-2v-1.8" stroke-width="2"/><circle cx="20.6" cy="8.2" r="1.7" fill="var(--ev-accent2)" stroke="none"/>',
+    viewfinder: '<path d="M6 12V6h6M24 6h6v6M30 24v6h-6M12 30H6v-6" stroke="var(--ev-accent2)" stroke-width="2"/><circle cx="18" cy="18" r="6"/><circle cx="18" cy="18" r="1.8" fill="currentColor" stroke="none"/><path d="M18 9v3M18 24v3M9 18h3M24 18h3"/>',
+    pick: '<path d="M18 5c7.2 0 11.5 3.4 11.5 9.2 0 6.8-7 15-11.5 16.8C13.5 29.2 6.5 21 6.5 14.2 6.5 8.4 10.8 5 18 5z" fill="currentColor" fill-opacity="0.18"/><circle cx="18" cy="15.5" r="3.4" stroke="var(--ev-accent2)"/><path d="M12.5 21.5l11-11M14.5 23.5l10-10" stroke="var(--ev-accent2)" opacity="0.8"/>',
+    dawn: '<path d="M9.5 22a8.5 8.5 0 0 1 17 0" fill="currentColor" fill-opacity="0.32"/><path d="M18 6v4M9.5 10.5l2.4 2.4M26.5 10.5l-2.4 2.4"/><path d="M4.5 28.5l7.5-7 5 4.2 6-5.5 8.5 8.3" stroke="var(--ev-accent2)" stroke-width="1.9"/>',
+    note: '<circle cx="18" cy="18" r="13.5" stroke="var(--ev-accent2)" opacity="0.6"/><path d="M15 24V11.5l10.5-2.5v12.5" stroke-width="1.9"/><circle cx="12.5" cy="24" r="2.6" fill="currentColor" stroke="none"/><circle cx="23" cy="21.5" r="2.6" fill="currentColor" stroke="none"/>',
+    film: '<rect x="5" y="7" width="26" height="22" rx="1.5"/><path d="M10.5 7v22M25.5 7v22M5 12.5h5.5M5 18h5.5M5 23.5h5.5M25.5 12.5H31M25.5 18H31M25.5 23.5H31"/><rect x="13.2" y="10.5" width="9.6" height="15" stroke="var(--ev-accent2)"/>',
   };
 
   /* Cohesive Museum Monograph typography (3 roles: ev-serif, ev-italic, ev-sans, ev-mono) + researched event colors & backdrops */
@@ -350,7 +350,6 @@
     let timer = null;
     const restartTimer = () => {
       clearInterval(timer);
-      if (reduced.matches) return;
       timer = setInterval(() => activate(active + 1), 6500);
     };
     reel.addEventListener('pointerenter', () => clearInterval(timer));
