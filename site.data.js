@@ -27,17 +27,41 @@ window.SITE_DATA = {
     { label: "GitHub", url: "https://github.com/Decsr" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/decsr/" }
   ],
-  packet: {
-    topic: "long/profile",
-    meta: "qos 1 · retained",
-    fields: [
-      ["role", "Software Engineer"],
-      ["connects", "machines ↔ web"],
-      ["builds", "MQTT, APIs, dev tools"],
-      ["based", "Ho Chi Minh City"],
-      ["status", "open to new roles"]
-    ]
-  },
+  packetTabs: [
+    {
+      label: "profile",
+      topic: "long/profile",
+      meta: "qos 1 · retained",
+      fields: [
+        ["role", "Software Engineer"],
+        ["connects", "machines ↔ web"],
+        ["builds", "MQTT, APIs, dev tools"],
+        ["based", "Ho Chi Minh City"],
+        ["status", "open to new roles"]
+      ]
+    },
+    {
+      label: "telemetry",
+      topic: "long/telemetry",
+      meta: "qos 1 · live",
+      fields: [
+        ["machines", "4 industrial units"],
+        ["broker", "Mosquitto · 8 topics"],
+        ["ui", "Qt C++ & web dashboard"],
+        ["specs", "SW ↔ FW ↔ Web"]
+      ]
+    },
+    {
+      label: "tools",
+      topic: "long/tools",
+      meta: "qos 0 · open-source",
+      fields: [
+        ["review", "decsr-tui (Go / Bubble Tea)"],
+        ["pipeline", "Decsr-Code (multi-agent)"],
+        ["license", "MIT · Linux / macOS / Win"]
+      ]
+    }
+  ],
   aboutLine: "Most of my work happens between teams.",
   about: [
     "I work at the boundary between software, hardware and the web. Today that means designing the MQTT messaging between industrial machines and a web system, writing the specifications that software, firmware and web teams build from, and working with clients in the US and China and with machine vendors to bring each machine through integration and commissioning. Before that, I built backend features and REST APIs for enterprise clients in Japan.",
@@ -116,6 +140,7 @@ window.SITE_DATA = {
       stack: ["Go", "Bubble Tea", "Lip Gloss", "SQLite", "Git"],
       features: ["Follows claude, codex, opencode and agy sessions and their subagents live, read-only", "Links each changed file and commit to the agent step that made it", "Stage files, hunks or single lines and commit, in one terminal screen", "Fully tested Go codebase with CI and releases for Linux, macOS and Windows"],
       image: "assets/projects/decsr-tui.gif",
+      poster: "assets/projects/decsr-tui-poster.webp",
       featured: true,
       github: "https://github.com/Decsr/decsr-tui",
       demo: ""
@@ -127,6 +152,7 @@ window.SITE_DATA = {
       stack: ["Go", "Bubble Tea", "SQLite FTS5", "GitHub Actions", "GoReleaser"],
       features: ["PM, Coder, QA, UX and Security agents go from spec to plan, test-first build and review", "Sub-tasks run in parallel, each in its own git worktree, then merge or open a pull request", "Any runner per role: Claude, Codex, OpenCode, Copilot CLI, or local models (Ollama, LM Studio, MLX)", "Fully tested Go codebase, released with GoReleaser and GitHub Actions"],
       image: "assets/projects/decsr-code.gif",
+      poster: "assets/projects/decsr-code-poster.webp",
       github: "https://github.com/Decsr/Decsr-Code",
       demo: ""
     },
@@ -138,6 +164,7 @@ window.SITE_DATA = {
       features: ["AI and human translation of whole novels, chapter by chapter, with a glossary", "Translation marketplace with bidding, proposals, escrow, revisions and approvals", "Chapter purchases, wallets, double-entry ledgers, revenue sharing and payouts"],
       contribution: "Built layered API/BLL/DAL services with gRPC contracts, RabbitMQ domain events, background workers, JWT auth, idempotency checks and xUnit tests.",
       image: "assets/projects/novelle.gif",
+      poster: "assets/projects/novelle-poster.webp",
       github: "",
       demo: ""
     }
