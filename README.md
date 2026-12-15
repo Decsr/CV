@@ -4,8 +4,8 @@ A static personal CV and portfolio site for Truong Nguyen Hoang Long, published 
 
 ## Files
 
-- `index.html` is the CV page and `photography.html` is the photography page.
-- `site.data.js` holds all public content. Edit it to update the site.
+- `index.html` is the CV page and `photography.html` is the photography page, with its own `photography.data.js`, `photo.css`, `photo.js` and `starburst.svg`.
+- `site.data.js` holds the public content of the CV page. Edit it to update that page.
 - `site.js` renders the pages from that data.
 - `styles.css` holds all styles.
 - `cv.pdf` is the downloadable CV. It is generated outside this repo and committed as is.
@@ -27,9 +27,21 @@ Push to `main`. GitHub Pages serves the `main` branch from `/ (root)` (Settings 
 
 Add one object to `projects` in `site.data.js` and a card renders. Put the preview image in `assets/projects/`. Leave `github` or `demo` empty and that button is not shown. Set `featured: true` to make a card span the full row.
 
-## Add photos
+## Photography page
 
-Put the images in `assets/photography/` and add entries to `photography.photos` in `site.data.js` (`src`, `title`, `desc`, `category`). While `photos` is empty the Photography menu link and the callout on the CV page are hidden. They appear automatically once there is at least one photo.
+`photography.html` is a separate dark page for the Dg.Twng photography. It loads `photography.data.js`, `photo.css` and `photo.js` only (not `styles.css` or `site.js`). The same data file drives the Photography menu link and the Dg.Twng band on the CV page: both appear while `shoots` is not empty.
+
+- `photography.html` shows the landing page: hero, highlights strip, services, a filterable grid of shoots, about and contact.
+- `photography.html?shoot=<slug>` shows one shoot. `?shoot=more` shows all shoots whose group is `more` on one page. An unknown slug shows the landing page.
+- `photography.data.js` holds everything the page says. Its header comment describes the shape: `brand`, `tagline`, `instagram`, `facebook`, `email`, `hero`, `highlights`, `services`, `about` and `shoots`. The file is generated from a photo export but is meant to be edited by hand.
+- Images live in `assets/photography/<slug>/` as `NN-800.webp` and `NN-2048.webp`, where 800 and 2048 are the long edge in pixels and `NN` is the photo number (`01` is the lead). Only WebP is stored.
+
+### Add a shoot by hand
+
+1. Export each photo twice as WebP, with the long edge at 800 and at 2048 pixels, and save them as `assets/photography/<slug>/01-800.webp`, `01-2048.webp`, `02-800.webp` and so on.
+2. Add an object to `shoots` in `photography.data.js`: `slug`, `title`, `year`, `genre`, `group` (`story` for its own page and card, `more` for the More moments page), `role`, `background` (any of these three may be `null`) and `photos`.
+3. For each photo add `{ file: "assets/photography/<slug>/NN", w, h, lead, alt }`. `w` and `h` are the size of the 2048 file, `lead: true` marks the cover (exactly one per shoot) and `alt` is a short description of what is visible.
+4. Keep stories before `more` shoots. To feature a shoot, add an entry to `highlights`. A service links to the genre filter by `genre`, so use the same spelling as the shoot.
 
 ## Optional Supabase content
 

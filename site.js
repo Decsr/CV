@@ -15,7 +15,8 @@ const isExternal = (value) => /^https?:/i.test(safeUrl(value));
 const tags = (items = []) => items.map((item) => `<span class="tag">${escapeHtml(item)}</span>`).join("");
 const placeholder = (label, hue = 165) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="hsl(${hue},24%,72%)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="42" fill="hsl(${hue},35%,22%)">${escapeHtml(label)}</text></svg>`)}`;
 const imageSource = (src, label, hue) => src || placeholder(label, hue);
-const hasPhotos = () => Array.isArray(SITE.photography?.photos) && SITE.photography.photos.length > 0;
+const photoData = () => window.PHOTO_DATA;
+const hasPhotos = () => Array.isArray(photoData()?.shoots) && photoData().shoots.length > 0;
 
 function setImageFallback(image, label, hue) {
   image.addEventListener("error", () => { image.src = placeholder(label, hue); }, { once: true });
@@ -24,11 +25,8 @@ function setImageFallback(image, label, hue) {
 function renderNavigation() {
   const nav = $("[data-nav]");
   if (!nav) return;
-  const isPhotography = document.body.dataset.page === "photography";
-  const items = isPhotography
-    ? [{ href: "index.html", label: "CV" }, { href: "photography.html", label: "Photography", active: true }]
-    : [{ href: "#about", label: "About" }, { href: "#experience", label: "Experience" }, { href: "#projects", label: "Projects" }, ...(hasPhotos() ? [{ href: "photography.html", label: "Photography" }] : []), { href: "#contact", label: "Contact" }];
-  nav.innerHTML = items.map((item) => `<a class="${item.active ? "active" : ""}" href="${attr(item.href)}">${escapeHtml(item.label)}</a>`).join("");
+  const items = [{ href: "#about", label: "About" }, { href: "#experience", label: "Experience" }, { href: "#projects", label: "Projects" }, ...(hasPhotos() ? [{ href: "photography.html", label: "Photography" }] : []), { href: "#contact", label: "Contact" }];
+  nav.innerHTML = items.map((item) => `<a href="${attr(item.href)}">${escapeHtml(item.label)}</a>`).join("");
 }
 
 function renderShared() {
@@ -61,6 +59,14 @@ function renderProjects() {
   $$("[data-projects] img").forEach((image, index) => setImageFallback(image, SITE.projects[index].name, 165 + index * 30));
 }
 
+function renderPhotoTeaser() {
+  const teaser = $("[data-photo-teaser]");
+  if (!hasPhotos()) { teaser.remove(); return; }
+  const srcset = (photo) => { const long = Math.max(photo.w, photo.h); return [800, 2048].map((size) => `${photo.file}-${size}.webp ${Math.round(photo.w * size / long)}w`).join(", "); };
+  $("[data-teaser-photos]").innerHTML = photoData().highlights.filter((photo, index, all) => all.findIndex((other) => other.slug === photo.slug) === index).slice(0, 3).map((photo) => `<li style="--ar: ${photo.w / photo.h}"><img src="${attr(photo.file)}-800.webp" srcset="${attr(srcset(photo))}" sizes="(min-width: 901px) 200px, 40vw" width="${photo.w}" height="${photo.h}" alt="${escapeHtml(photo.alt)}" loading="lazy" decoding="async"></li>`).join("");
+  teaser.hidden = false;
+}
+
 function renderCv() {
   if (document.body.dataset.page !== "cv") return;
   document.title = `${SITE.name} — ${SITE.title.split(" · ")[0]}`;
@@ -79,8 +85,7 @@ function renderCv() {
   renderProjects();
   $("[data-process]").innerHTML = SITE.process.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
   $("[data-process-note]").textContent = SITE.processNote;
-  const callout = $("[data-photo-callout]");
-  if (hasPhotos()) { $("[data-photo-intro]").textContent = SITE.photography.intro; callout.hidden = false; } else callout.remove();
+  renderPhotoTeaser();
   $("[data-contact-line]").textContent = SITE.contactLine;
   const emailLink = $("[data-email-link]");
   emailLink.href = `mailto:${SITE.email}`;
@@ -104,49 +109,6 @@ function setupProjectDialog() {
   });
   $("[data-dialog-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-}
-
-function renderPhotography() {
-  if (document.body.dataset.page !== "photography") return;
-  document.title = `Photography | ${SITE.name}`;
-  $("[data-photo-page-intro]").textContent = SITE.photography.intro;
-  const filterList = $("[data-filters]");
-  const gallery = $("[data-gallery]");
-  const count = $("[data-gallery-count]");
-  if (!hasPhotos()) {
-    $("[data-gallery-toolbar]").hidden = true;
-    $("[data-gallery-empty]").hidden = false;
-    return;
-  }
-  let activeCategory = "All";
-  const draw = () => {
-    const visible = SITE.photography.photos.filter((photo) => activeCategory === "All" || photo.category === activeCategory);
-    filterList.innerHTML = ["All", ...SITE.photography.categories].map((category) => `<button class="filter-button" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === activeCategory}">${escapeHtml(category)}</button>`).join("");
-    gallery.innerHTML = visible.map((photo, index) => `<figure class="gallery-item"><button type="button" data-photo-index="${SITE.photography.photos.indexOf(photo)}"><img loading="lazy" src="${attr(imageSource(photo.src, photo.title, 145 + index * 20))}" alt="${escapeHtml(photo.title)}: ${escapeHtml(photo.desc)}"><span class="gallery-caption"><strong>${escapeHtml(photo.title)}</strong><span>${escapeHtml(photo.desc)}</span></span></button></figure>`).join("");
-    count.textContent = `${visible.length} ${visible.length === 1 ? "frame" : "frames"}`;
-    $$("[data-gallery] img").forEach((image, index) => setImageFallback(image, visible[index].title, 145 + index * 20));
-  };
-  filterList.addEventListener("click", (event) => { const button = event.target.closest("[data-category]"); if (button) { activeCategory = button.dataset.category; draw(); } });
-  draw();
-  setupLightbox(gallery);
-}
-
-function setupLightbox(gallery) {
-  const lightbox = $("[data-lightbox]");
-  const image = $("[data-lightbox-image]");
-  const caption = $("[data-lightbox-caption]");
-  gallery.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-photo-index]");
-    if (!button) return;
-    const photo = SITE.photography.photos[Number(button.dataset.photoIndex)];
-    image.src = imageSource(photo.src, photo.title, 145);
-    image.alt = photo.title;
-    caption.textContent = `${photo.title} — ${photo.desc}`;
-    setImageFallback(image, photo.title, 145);
-    lightbox.showModal();
-  });
-  $("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
-  lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
 }
 
 function setupReveal() {
@@ -194,7 +156,6 @@ async function initializeSite() {
   renderNavigation();
   renderShared();
   renderCv();
-  renderPhotography();
   setupReveal();
 }
 

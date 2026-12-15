@@ -11,8 +11,8 @@
 //               Add one object to projects and a card renders. Empty github/demo hides that button.
 //               experience[].cvBullets: the bullets the PDF CV prints for that role.
 //   cv          { skills: [[label, items]], languages: [[name, level]] }  PDF CV only
-//   photography { intro, categories, photos: [{ src, title, desc, category }] }
-//               The menu link and the callout appear only when photos is not empty.
+//   Photography has its own file: photography.data.js (see README.md). The CV page shows the
+//   Photography menu link and the Dg.Twng band only when that file lists shoots.
 window.SITE_DATA = {
   name: "Truong Nguyen Hoang Long",
   title: "Software Engineer",
@@ -144,11 +144,6 @@ window.SITE_DATA = {
   ],
   process: ["Understand", "Design", "Implement", "Test", "Document", "Improve"],
   processNote: "I work from the requirement to the root cause: understand the behavior, design the smallest clear solution, test it carefully, and document what changed.",
-  photography: {
-    intro: "A separate visual journal of people, places, and details. Photography will be added here when the image collection is ready.",
-    categories: ["Street", "Portrait", "Events"],
-    photos: []
-  },
   cv: {
     skills: [
       ["Languages", "Go, C#, C/C++, Java, Python, SQL"],

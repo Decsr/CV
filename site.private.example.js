@@ -23,10 +23,5 @@ window.SITE_PRIVATE = {
   projects: [],
   process: ["Clarify", "Reproduce", "Trace", "Simplify", "Build", "Verify"],
   processNote: "Your public explanation of how you work.",
-  photography: {
-    intro: "Your photography introduction.",
-    categories: ["Street", "Portrait", "Events"],
-    photos: []
-  },
   contactLine: "Your public contact message."
 };
