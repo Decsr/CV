@@ -19,64 +19,211 @@
   <meta name="twitter:image" content="https://decsr.github.io/CV/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="cv">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" data-brand>TRUONG NGUYEN HOANG LONG</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary navigation"><div data-nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+      <div class="header-left">
+        <a class="brand" href="index.html" data-brand>TRUONG NGUYEN HOANG LONG</a>
+        <span class="header-topic" data-header-topic aria-live="off">
+          <i class="live-dot" aria-hidden="true"></i>
+          <span data-live-topic>sys/profile</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <div data-nav>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Stack</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+        <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Open command palette" title="Open command palette (Ctrl+K or /)">
+          <span class="cmdk-trigger-label">CMD</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
     </div>
     <a class="sheet-peel sheet-peel--top sheet-peel--to-dark" href="photography.html" data-sheet-peel data-peel-origin="100% 0%" aria-label="Flip page"><span class="peel-under" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><polygon fill="#f1fb84" points="12,1 13.7,5.2 16.9,2.1 17.3,6.6 21.2,4.4 20.1,8.8 24,8.2 21.4,11.8 24,13.6 20.1,15.2 21.2,19.6 17.3,17.4 16.9,21.9 13.7,18.8 12,23 10.3,18.8 7.1,21.9 6.7,17.4 2.8,19.6 3.9,15.2 0,13.6 2.6,11.8 0,8.2 3.9,8.8 2.8,4.4 6.7,6.6 7.1,2.1 10.3,5.2"/></svg></span><span class="peel-flap" aria-hidden="true"></span></a>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main>
-    <section class="hero section-space" id="top">
+  <main id="main-content">
+    <section class="hero section-space" id="top" data-section-topic="sys/profile">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow" data-location>Ho Chi Minh City, Vietnam / Open to new opportunities</p>
+        <div class="hero-copy">
+          <p class="spec-meta" data-location>Ho Chi Minh City, Vietnam / Open to new opportunities</p>
           <h1 data-name>Truong Nguyen Hoang Long</h1>
           <p class="hero-thesis" data-thesis>I make machines, firmware and web systems talk to each other.</p>
           <p class="hero-intro" data-intro>Software engineer working where industrial machines meet the web: MQTT messaging, the specifications teams build from, backend APIs, and open-source tools that make coding agents reviewable.</p>
-          <div class="hero-actions"><a class="button button-primary" data-contact-button href="mailto:truongnguyenhoanglong@gmail.com">Get in touch <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#projects">See my work <span aria-hidden="true">↘</span></a></div>
-          <a class="cv-link" data-cv-link href="cv.pdf" download>Download CV (PDF) ↓</a>
+          <div class="hero-actions">
+            <a class="button button-primary" data-contact-button href="mailto:truongnguyenhoanglong@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#about">Inspect systems <span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="hero-sublinks">
+            <a class="cv-link" data-cv-link href="cv.pdf" download>Download CV (PDF) ↓</a>
+            <span class="hero-subsep" aria-hidden="true">·</span>
+            <a class="cv-link" href="#projects">Jump to builds ↘</a>
+          </div>
         </div>
-        <div class="packet-wrap reveal reveal-delay" data-packet><div class="packet"><div class="packet-body"><div class="packet-head"><span><b>PUBLISH</b> long/profile</span><span>qos 1 · retained</span></div><pre class="packet-json">{
+
+        <div class="console-wrap" data-packet>
+          <div class="broker-console">
+            <div class="console-bezel">
+              <span class="console-id">MOSQUITTO // 127.0.0.1:1883</span>
+              <span class="console-status"><i class="live-dot" aria-hidden="true"></i> LIVE</span>
+            </div>
+            <div class="console-body">
+              <div class="packet-head">
+                <span><b>PUBLISH</b> long/profile</span>
+                <span>qos 1 · retained</span>
+              </div>
+              <pre class="packet-json">{
   <span class="k">"role"</span>: <span class="s">"Software Engineer"</span>,
   <span class="k">"connects"</span>: <span class="s">"machines ↔ web"</span>,
   <span class="k">"builds"</span>: <span class="s">"MQTT, APIs, dev tools"</span>,
   <span class="k">"based"</span>: <span class="s">"Ho Chi Minh City"</span>,
   <span class="k">"status"</span>: <span class="s">"open to new roles"</span>
-}</pre></div></div><a class="packet-note" href="mailto:truongnguyenhoanglong@gmail.com">MESSAGE RECEIVED<br>reply to: email ↗</a></div>
+}</pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="band section-space" id="about">
-      <div class="container reveal">
-        <p class="topic">long/about</p>
-        <h2 data-about-line></h2>
-        <div class="about-copy" data-about></div>
-        <div class="band-grid" data-focus></div>
-        <div class="arch-diagram" data-arch-diagram></div>
+    <section class="band band--blueprint section-space" id="about" data-section-topic="sys/architecture">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <p class="topic">long/about</p>
+            <h2 data-about-line></h2>
+          </div>
+          <div class="band-spec-tag">SYS-SPEC // SW ↔ FW ↔ WEB</div>
+        </div>
+
+        <div class="about-split">
+          <div class="about-copy" data-about></div>
+          <div class="focus-grid" data-focus></div>
+        </div>
+
+        <div class="arch-bench" data-arch-diagram></div>
       </div>
     </section>
 
-    <section class="section-space section-line" id="experience"><div class="container reveal"><p class="topic">long/experience</p><h2>Where I have made things.</h2><div class="timeline" data-experience></div><div data-education></div><div class="awards" data-awards></div></div></section>
-    <section class="section-space section-line" id="skills"><div class="container reveal"><p class="topic">long/skills</p><h2>A stack, from bedrock up.</h2><div class="stack" data-stack></div></div></section>
-    <section class="section-space section-line" id="projects"><div class="container reveal"><p class="topic">long/projects</p><h2>Projects with a point of view.</h2><div class="project-grid" data-projects></div></div></section>
-    <section class="section-space section-line" id="process"><div class="container process-layout reveal"><div><p class="topic">long/process</p><h2>Make the problem smaller.</h2></div><div><ol class="process-list" data-process></ol><p class="muted process-note" data-process-note></p></div></div></section>
-    <section class="contact-section section-space" id="contact"><div class="container contact-grid reveal"><div><p class="topic">long/contact</p><h2>Let’s make something useful.</h2></div><div><p data-contact-line></p><div class="contact-email-row"><a class="contact-email" data-email-link href="mailto:truongnguyenhoanglong@gmail.com">truongnguyenhoanglong@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-email-btn" type="button" data-copy-email>Copy</button><span class="copy-status" role="status" aria-live="polite" data-copy-status></span></div><div class="social-links" data-socials></div></div></div></section>
+    <section class="section-space section-line" id="experience" data-section-topic="sys/commissioning">
+      <div class="container">
+        <p class="topic">long/experience</p>
+        <h2>Where I have made things.</h2>
+        <div class="rail-wrap">
+          <div class="calibration-rail" aria-hidden="true">
+            <div class="calibration-fill"></div>
+          </div>
+          <div class="timeline" data-experience></div>
+        </div>
+        <div class="credentials-grid">
+          <div data-education></div>
+          <div class="honors-ledger" data-awards></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space section-line" id="skills" data-section-topic="sys/stack">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="topic">long/skills</p>
+            <h2>A stack, from bedrock up.</h2>
+          </div>
+          <p class="section-hint">Select any layer or tag to cross-highlight matching roles and builds.</p>
+        </div>
+        <div class="stack-filter-bar" data-stack-filter-bar hidden></div>
+        <div class="stack-strata" data-stack></div>
+      </div>
+    </section>
+
+    <section class="section-space section-line" id="projects" data-section-topic="sys/builds">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="topic">long/projects</p>
+            <h2>Projects with a point of view.</h2>
+          </div>
+          <p class="section-hint">Interactive previews and full technical specifications for each system.</p>
+        </div>
+        <div class="project-grid" data-projects></div>
+      </div>
+    </section>
+
+    <section class="section-space section-line" id="process" data-section-topic="sys/process">
+      <div class="container process-layout">
+        <div>
+          <p class="topic">long/process</p>
+          <h2>Make the problem smaller.</h2>
+          <p class="muted process-note" data-process-note></p>
+        </div>
+        <div class="process-bench">
+          <div class="process-loop" role="tablist" aria-label="Engineering workflow stages" data-process></div>
+          <div class="process-inspector" data-process-inspector role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-space" id="contact" data-section-topic="sys/handshake">
+      <div class="container contact-grid">
+        <div>
+          <p class="topic">long/contact</p>
+          <span class="handshake-badge"><i class="live-dot" aria-hidden="true"></i> HANDSHAKE READY</span>
+          <h2>Let’s make something useful.</h2>
+        </div>
+        <div>
+          <p data-contact-line></p>
+          <div class="contact-email-row">
+            <a class="contact-email" data-email-link href="mailto:truongnguyenhoanglong@gmail.com">truongnguyenhoanglong@gmail.com <span aria-hidden="true">↗</span></a>
+            <button class="copy-email-btn" type="button" data-copy-email>Copy</button>
+            <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+          </div>
+          <div class="contact-actions-row">
+            <div class="social-links" data-socials></div>
+            <a class="contact-cv-pill" data-contact-cv href="cv.pdf" download>Download CV (PDF) ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner"><span data-footer></span><a href="#top">Back to top ↑</a></div>
+    <div class="container footer-inner">
+      <span data-footer></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
     <a class="sheet-peel sheet-peel--to-dark" href="photography.html" data-sheet-peel aria-label="Flip page"><span class="peel-under" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><polygon fill="#f1fb84" points="12,1 13.7,5.2 16.9,2.1 17.3,6.6 21.2,4.4 20.1,8.8 24,8.2 21.4,11.8 24,13.6 20.1,15.2 21.2,19.6 17.3,17.4 16.9,21.9 13.7,18.8 12,23 10.3,18.8 7.1,21.9 6.7,17.4 2.8,19.6 3.9,15.2 0,13.6 2.6,11.8 0,8.2 3.9,8.8 2.8,4.4 6.7,6.6 7.1,2.1 10.3,5.2"/></svg></span><span class="peel-flap" aria-hidden="true"></span></a>
   </footer>
+
   <div class="sheet-wipe sheet-wipe--dark" data-sheet-wipe aria-hidden="true"></div>
-  <dialog class="project-dialog" data-project-dialog aria-label="Project details"><button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">×</button><div data-dialog-body></div></dialog>
+
+  <dialog class="project-dialog" data-project-dialog aria-label="Project details">
+    <div data-dialog-body></div>
+  </dialog>
+
+  <dialog class="cmdk-dialog" data-cmdk-dialog aria-label="Command palette">
+    <div class="cmdk-head">
+      <span class="cmdk-prompt" aria-hidden="true">&gt;_</span>
+      <input class="cmdk-input" type="search" data-cmdk-input placeholder="Jump to section, inspect build, or run action..." autocomplete="off" spellcheck="false" aria-label="Filter commands">
+      <button class="cmdk-esc" type="button" data-cmdk-close>ESC</button>
+    </div>
+    <div class="cmdk-list" data-cmdk-list role="listbox"></div>
+    <div class="cmdk-foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> run</span>
+      <span><kbd>ESC</kbd> close</span>
+    </div>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="site.data.js" defer></script>
