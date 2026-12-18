@@ -813,15 +813,6 @@
       btn.style.setProperty('--ar', p.w / p.h);
       if (opts.badge) btn.append(el('span', { class: 'cur-badge' }, opts.badge));
       fig.append(btn);
-      if (opts.caption !== false) {
-        const prefix = opts.prefix || `FIG. ${pad2(localIdx + 1)}`;
-        fig.append(
-          el('figcaption', { class: opts.capClass || 'cur-cap' },
-            el('span', { class: 'cur-fig-num' }, prefix),
-            el('span', { class: 'cur-fig-alt' }, opts.note || p.alt),
-          ),
-        );
-      }
       return fig;
     };
 
@@ -998,7 +989,6 @@
               el('div', {},
                 el('span', { class: 'folio-num' }, 'ACT I · THE SPOTLIGHT'),
                 el('h2', { class: 'folio-title' }, 'Couple Embracing in the Crowd'),
-                el('p', { class: 'folio-copy' }, lead.alt),
               ),
               act1Btn,
             ),
@@ -1228,7 +1218,6 @@
       const slide = el('figure', { class: 'film-frame', 'data-film-idx': String(idx) },
         el('div', { class: 'film-edge-top' }, el('span', {}, `${pad2(idx + 1)}A`), el('span', {}, filmMeta)),
         btn,
-        el('figcaption', { class: 'film-cap' }, p.alt),
       );
       return slide;
     });
@@ -1378,13 +1367,7 @@
     const makeMoreFigure = (p, sizes, ctx, cls = '') => {
       const btn = photoButton(p, sizes, ctx, 'cur-btn');
       btn.style.setProperty('--ar', p.w / p.h);
-      return el('figure', { class: `cur-fig ${cls}`.trim() },
-        btn,
-        el('figcaption', { class: 'cur-cap' },
-          el('span', { class: 'cur-fig-num' }, ratioLabel(p.w, p.h)),
-          el('span', { class: 'cur-fig-alt' }, p.alt),
-        ),
-      );
+      return el('figure', { class: `cur-fig ${cls}`.trim() }, btn);
     };
 
     const listWrap = el('div', { class: 'wrap' });
@@ -1438,7 +1421,6 @@
     const stage = $('lb-stage');
     const count = $('lb-count');
     const badge = $('lb-badge');
-    const caption = $('lb-caption');
     const thumbsHost = $('lb-thumbs');
     const progressFill = $('lb-progress-fill');
     const closeBtn = $('lb-close');
@@ -1482,7 +1464,6 @@
         badge.style.setProperty('--ev-accent', t.accent);
         badge.replaceChildren(el('i', { 'aria-hidden': 'true' }), item.shootCtx?.title || 'Dg.Twng');
       }
-      if (caption) caption.textContent = item.p.alt || '';
       if (progressFill) {
         progressFill.style.width = `${(((index + 1) / all.length) * 100).toFixed(2)}%`;
         progressFill.style.background = t.accent;
