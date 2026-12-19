@@ -43,9 +43,9 @@ window.SITE_DATA = {
       topic: "long/telemetry",
       meta: "qos 1 · live",
       fields: [
-        ["machines", "4 industrial units"],
-        ["broker", "Mosquitto · 8 topics"],
-        ["ui", "Qt C++ & web dashboard"],
+        ["scope", "Full multi-machine line"],
+        ["broker", "Mosquitto · QoS 1"],
+        ["ui", "Qt 6 / QML · C++17"],
         ["specs", "SW ↔ FW ↔ Web"]
       ]
     },
@@ -62,7 +62,7 @@ window.SITE_DATA = {
   ],
   aboutLine: "Most of my work happens between teams.",
   about: [
-    "I work at the boundary between software, hardware and the web. Today that means designing the MQTT messaging between industrial machines and a web system, writing the specifications that software, firmware and web teams build from, and working with clients in the US and China and with machine vendors to bring each machine through integration and commissioning. Before that, I built backend features and REST APIs for enterprise clients in Japan.",
+    "I work at the boundary between software, hardware and the web. Today that means building the Qt/C++ control software across a full multi-machine industrial line, designing the MQTT messaging between machines and web systems, writing the specifications that software, firmware and web teams build from, and working with clients in the US and China and with machine vendors to bring each machine through integration and commissioning. Before that, I built backend features and REST APIs for enterprise clients in Japan.",
     "In my own time I build open-source developer tools in Go: decsr-tui, a terminal workspace for reviewing what coding agents change, and Decsr-Code, a pipeline that runs a team of coding agents with approval before any code. I speak English at a good conversational level for day-to-day work, and Vietnamese natively."
   ],
   focus: [
@@ -78,21 +78,23 @@ window.SITE_DATA = {
       scopeCode: "COMM-01",
       role: "Software Engineer",
       company: "Greystone Data Systems Vietnam · R&D, 100+ engineers",
-      problem: "Machine software, firmware and the web system had to share status, logs and commands in real time.",
-      built: "MQTT (Mosquitto) messaging over 8 topics, the specs behind each interface, and Qt control screens.",
-      outcome: "4 industrial machines live on real-time dashboards, with central logs and remote control.",
+      problem: "An automated multi-machine production line needed unified control software, real-time messaging between machines, firmware, and upstream web services, plus reliable diagnostics and updates across every station.",
+      built: "Shared Qt 6 (QML) and C++17 control interfaces and a central line dashboard in a single CMake codebase, reliable MQTT (Mosquitto) messaging, hardware/device communication and diagnostic tools, remote update workflows, headless simulators, and the cross-team interface specifications.",
+      outcome: "Took full software ownership across all machines on the production line—delivering live monitoring, centralized logging, remote control and updates, backed by automated C++/QML tests and static analysis.",
       more: [
-        "Work with clients in the US and China and with machine vendors to adapt machines to each project.",
-        "Verify end-to-end behavior across software, firmware and web services during integration and commissioning, alongside hardware and assembly teams."
+        "Integrated machine applications with embedded controllers and industrial hardware interfaces (USB/serial), including field diagnostic tools and firmware update workflows.",
+        "Built headless machine simulators, structured rotating logs, and automated unit/UI/integration tests (CTest, Qt Quick Test, clang-tidy) to verify behavior before line deployment.",
+        "Worked with clients in the US and China and with machine vendors to adapt each machine to project requirements and verify end-to-end behavior during integration and commissioning alongside hardware and assembly teams."
       ],
-      tech: ["MQTT", "Mosquitto", "Qt", "C/C++", "CMake", "Linux", "GitLab"],
-      matchTags: ["mqtt", "mqtt · mosquitto", "mosquitto", "qt", "qt creator", "c/c++", "cmake", "linux", "gitlab", "git"],
+      tech: ["C++17", "Qt 6 / QML", "MQTT", "Mosquitto", "CMake", "Linux", "USB / Serial", "CTest", "GitLab"],
+      matchTags: ["mqtt", "mqtt · mosquitto", "mosquitto", "qt", "qt 6 / qml", "qml", "qt creator", "c/c++", "c++17", "cmake", "linux", "usb / serial", "ctest", "gitlab", "git"],
       cvBullets: [
-        "Design and implement MQTT (Mosquitto) messaging across 8 topics between machine software, firmware and the web system, connecting 4 industrial machines to real-time status dashboards, centralized logs and remote control.",
-        "Write the software specifications that define how software, firmware and web components interact, the shared reference that cross-functional teams build from.",
-        "Build Qt control interfaces in C/C++ for industrial machine software.",
-        "Work with clients in the US and China and with external machine vendors to adapt each machine to its project's requirements.",
-        "Verify end-to-end behavior across software, firmware and web services during machine integration and commissioning, alongside hardware and assembly teams."
+        "Own end-to-end machine software across all stations of an automated multi-machine production line, building a shared Qt 6 (QML) / C++17 HMI framework and central line dashboard in a unified CMake codebase.",
+        "Design and implement reliable MQTT (Mosquitto) messaging—including acknowledgements, retries, reconnect buffering, and versioned configuration sync—connecting production machines to live monitoring, centralized logs, and remote control.",
+        "Write the software specifications defining how machine software, firmware, and web services interact, serving as the shared contract across engineering teams.",
+        "Develop low-level device integration (USB/serial), field diagnostic tools, remote software/firmware update workflows, structured logging, and headless machine simulators.",
+        "Maintain code quality with automated C++/QML unit, UI, and integration test suites (CTest, Qt Quick Test) and static analysis (clang-tidy, qmllint).",
+        "Collaborate with clients in the US and China, external machine vendors, and hardware/assembly teams to verify end-to-end behavior through machine integration and commissioning."
       ]
     },
     {
@@ -131,7 +133,7 @@ window.SITE_DATA = {
   ],
   stack: [
     { group: "Growing edge", code: "L4", subtitle: "Agentic TUI Frontier", edge: true, items: ["Go", "Bubble Tea", "Coding agents (Claude, Codex)"] },
-    { group: "Systems", code: "L3", subtitle: "Industrial Edge & IPC", items: ["MQTT · Mosquitto", "Qt", "Linux", "CMake", "Docker"] },
+    { group: "Systems", code: "L3", subtitle: "Industrial Edge & IPC", items: ["MQTT · Mosquitto", "Qt 6 / QML", "Linux", "CMake", "CTest", "Docker"] },
     { group: "Backend and data", code: "L2", subtitle: "Services & Persistence", items: ["ASP.NET Core", "Entity Framework Core", "Spring Boot", "RESTful APIs", "gRPC", "RabbitMQ", "Microservices", "SQL Server", "PostgreSQL", "Redis", "SQLite"] },
     { group: "Bedrock", code: "L1", subtitle: "Core Languages", items: ["C#", "C/C++", "Java", "Python"] },
     { group: "Tools", code: "L0", subtitle: "CI/CD & Tooling", items: ["Qt Creator", "Visual Studio", "VS Code", "Git", "GitLab", "GitHub Actions", "GoReleaser", "Postman", "JasperReports"] }
@@ -198,7 +200,7 @@ window.SITE_DATA = {
   cv: {
     skills: [
       ["Languages", "Go, C#, C/C++, Java, Python, SQL"],
-      ["Systems", "MQTT (Mosquitto), Qt, Linux, CMake, software–firmware–web integration"],
+      ["Systems", "MQTT (Mosquitto), Qt 6 / QML, C++17, Linux, CMake, CTest, software–firmware–web integration"],
       ["Backend", "ASP.NET Core, Entity Framework Core, Spring Boot, RESTful APIs, gRPC, RabbitMQ"],
       ["Data", "PostgreSQL, SQL Server, Redis, SQLite"],
       ["DevOps and tools", "Git, GitLab, GitHub Actions, GoReleaser, Docker, Postman, JasperReports"],
@@ -215,28 +217,28 @@ window.SITE_DATA = {
       {
         id: "machines",
         code: "EDGE · 01",
-        title: "4 Industrial Machines",
-        subtitle: "Qt Control UI · C/C++ · Linux",
+        title: "Multi-Machine Line",
+        subtitle: "Qt 6 / QML · C++17 · Linux",
         owners: ["SW", "FW"],
-        stack: ["Qt", "C/C++", "CMake", "Linux"],
-        details: "Edge control software and commissioning fixtures running on 4 production units. Publishes cycle telemetry and structured diagnostics over QoS 1.",
+        stack: ["Qt 6 / QML", "C++17", "CMake", "Linux"],
+        details: "Shared edge control software, hardware diagnostics, and commissioning fixtures running across every station on an automated production line. Publishes cycle telemetry and structured diagnostics over QoS 1.",
         contract: [
           ["role", "edge-publisher / cmd-subscriber"],
-          ["units", "M-01, M-02, M-03, M-04"],
-          ["interface", "Qt C++ UI ↔ Machine Firmware"],
-          ["validation", "Hardware + assembly commissioning"]
+          ["scope", "All stations (M-01 … M-N)"],
+          ["interface", "Qt 6 / QML UI ↔ Machine Firmware"],
+          ["validation", "Simulators + hardware commissioning"]
         ]
       },
       {
         id: "broker",
         code: "BUS · 02",
         title: "Mosquitto MQTT Broker",
-        subtitle: "8 Shared Topics · QoS 1",
+        subtitle: "Contracted Topics · QoS 1",
         owners: ["SW", "FW", "Web"],
         stack: ["MQTT", "Mosquitto", "JSON Schema"],
         details: "Single source of truth decoupling edge equipment from web dashboards. Backed by cross-team interface specifications written for SW, FW, and Web engineers.",
         contract: [
-          ["topics", "8 contracted MQTT channels"],
+          ["topics", "Contracted MQTT channels"],
           ["delivery", "QoS 1 at-least-once + retained status"],
           ["contract", "Software ↔ Firmware ↔ Web spec"],
           ["broker", "Mosquitto persistent session"]
@@ -252,7 +254,7 @@ window.SITE_DATA = {
         details: "Real-time fleet visibility, searchable batch diagnostics, and operator command dispatch from remote workstations and customer sites.",
         contract: [
           ["role", "telemetry-consumer / cmd-issuer"],
-          ["views", "4-unit fleet state + fault timeline"],
+          ["views", "Full-line state + fault timeline"],
           ["logs", "Centralized searchable diagnostics"],
           ["clients", "US & China site operations"]
         ]

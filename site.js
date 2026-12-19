@@ -272,7 +272,7 @@ function renderArchDiagram() {
     </div>
 
     <div class="arch-canvas" data-dir="${escapeHtml(flows[0].dir)}">
-      <svg class="arch-svg" viewBox="0 0 960 212" role="img" aria-label="Interactive topology linking 4 industrial machines via Mosquitto MQTT broker to web dashboards">
+      <svg class="arch-svg" viewBox="0 0 960 212" role="img" aria-label="Interactive topology linking multi-machine production units via Mosquitto MQTT broker to web dashboards">
         <defs>
           <marker id="arrow-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0,1 L9,5 L0,9 z" fill="#e8c55a"/>
@@ -292,11 +292,11 @@ function renderArchDiagram() {
         <path class="arch-pulse pulse-down" d="M694,128 L598,128"/>
         <path class="arch-pulse pulse-down" d="M362,128 L266,128"/>
 
-        <g class="arch-node" data-arch-node="machines" tabindex="0" role="button" aria-label="Inspect 4 Industrial Machines node" transform="translate(16, 22)">
+        <g class="arch-node" data-arch-node="machines" tabindex="0" role="button" aria-label="Inspect Multi-Machine Line node" transform="translate(16, 22)">
           <rect class="node-box" width="250" height="168" rx="2" fill="#102c2a" stroke="#e8c55a" stroke-width="1.5"/>
-          <text x="16" y="28" fill="#e8c55a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">EDGE · 4 MACHINES</text>
+          <text x="16" y="28" fill="#e8c55a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">EDGE · MULTI-MACHINE</text>
           <text x="16" y="56" fill="#f3f2ec" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">Machine &amp; Firmware</text>
-          <text x="16" y="78" fill="rgba(243,242,236,0.75)" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Qt Control UI · C/C++ · Linux</text>
+          <text x="16" y="78" fill="rgba(243,242,236,0.75)" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Qt 6 / QML · C++17 · Linux</text>
           <g transform="translate(16, 98)">
             <rect x="0" y="0" width="48" height="26" fill="#0b1e1c" stroke="rgba(243,242,236,0.22)"/>
             <circle class="unit-led" cx="11" cy="13" r="3" fill="#19a96c"/>
@@ -312,7 +312,7 @@ function renderArchDiagram() {
 
             <rect x="168" y="0" width="48" height="26" fill="#0b1e1c" stroke="rgba(243,242,236,0.22)"/>
             <circle class="unit-led" cx="179" cy="13" r="3" fill="#e8c55a"/>
-            <text x="188" y="17" fill="#f3f2ec" font-family="JetBrains Mono, monospace" font-size="10">M-04</text>
+            <text x="188" y="17" fill="#f3f2ec" font-family="JetBrains Mono, monospace" font-size="10">M-N</text>
           </g>
           <text x="16" y="150" fill="rgba(243,242,236,0.52)" font-family="JetBrains Mono, monospace" font-size="10">Click node to inspect edge specs</text>
         </g>
@@ -321,7 +321,7 @@ function renderArchDiagram() {
           <rect class="node-box" width="236" height="180" rx="2" fill="#e8c55a" stroke="#f3f2ec" stroke-width="1.5"/>
           <text x="18" y="30" fill="#112b29" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">BROKER · QOS 1</text>
           <text x="18" y="62" fill="#0b1e1c" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">Mosquitto MQTT</text>
-          <text x="18" y="88" fill="#112b29" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">8 Shared Topics · Specs</text>
+          <text x="18" y="88" fill="#112b29" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Contracted Topics · Specs</text>
           <text x="18" y="114" fill="#112b29" font-family="JetBrains Mono, monospace" font-size="11">SW ↔ FW ↔ Web Contract</text>
           <rect x="18" y="134" width="200" height="28" fill="rgba(17,43,41,0.1)"/>
           <text x="26" y="152" fill="#112b29" font-family="JetBrains Mono, monospace" font-size="10">Click node to inspect broker</text>
